@@ -22,7 +22,9 @@ Wording, in every axis label, legend and generated table:
 - [ ] "right" becomes "correct" for answers and notes (`lab/fig4_checking.py`, `lab/ed_checking_models.py`, `src/si_lab.py`,
       `src/answers_record.py`, `src/fig1_episode.py`).
 - [ ] "task-mates" becomes "same-task agents" (`src/fig2_wild_lab.py`, `src/fig3_rule.py`, `src/ed_figures.py`; nine files in all).
-- [ ] "record" becomes "data" in legends where the text says "data".
+- [ ] "record" becomes "data" in legends and generated tables (text, SI and Extended Data now say "data" everywhere; "a record" is kept only for one observation of a regression).
+- [ ] "padded" becomes "wrong value" in legends and generated tables (the SI now uses "wrong value", defined once in S7).
+- [ ] Generators of si_table_lab_design, si_table_lab_models, si_table_lab_agreement, si_table_logit, si_table_agreement: "correct" for "right", "data" for "record" (edited by hand in `paper/tables/`).
 
 Design:
 - [ ] Fig. 1a: change the direction of the read arrow so that it shows the agent reading.
@@ -37,7 +39,7 @@ Generated tables (the `.tex` files in `paper/tables/` were edited by hand on Ove
 or the next run brings the old words back):
 - [ ] si_table_clogit, si_table_families, si_table_reg_pages, si_table_reg_names, si_table_robustness, si_table_samples,
       si_table_twoway, table_regressions: "agents" for "handles", "same-task agents" for "task-mates".
-- [ ] SI table of the two OECD values: header "padded (wrong)" and "correct".
+- [ ] SI table of the two OECD values: header "wrong" and "correct".
 - [ ] Extended Data Table 1 (slopes with intervals) is typed by hand in `paper/extended_data.tex`; generate it from `lab/stats_tests.py`.
 
 ## 3. Text (on Overleaf)

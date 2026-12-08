@@ -39,7 +39,7 @@ def table_logit():
     R = st.record_rows()
     out = ['\\begin{tabular}{llrcrr}', '\\toprule',
            'Sample & Predictor & Coefficient & 95\\% interval & $p$ & $n$ \\\\', '\\midrule',
-           '\\multicolumn{6}{l}{\\emph{Record: the note cites a source or gives evidence (standard errors clustered by page)}} \\\\']
+           '\\multicolumn{6}{l}{\\emph{Data: the note cites a source or gives evidence (standard errors clustered by page)}} \\\\']
     samples = (('After the first correction', [x for x in R if x['h'] >= 0 and x['agree'] in ('none', 'wrong')], False),
                ('Before the first correction', [x for x in R if x['h'] < 0 and x['agree'] in ('none', 'wrong')], False),
                ('Both periods, period indicator', [x for x in R if x['agree'] in ('none', 'wrong')], True))
@@ -81,7 +81,7 @@ def tex_name(k):
 def table_agreement():
     forms, conv, res = sm_.compute()
     pw = {p['name']: p for p in forms['patchwork']}
-    out = ['\\begin{tabular}{l rr rr}', '\\toprule', ' & \\multicolumn{2}{c}{Record} & \\multicolumn{2}{c}{Model} \\\\',
+    out = ['\\begin{tabular}{l rr rr}', '\\toprule', ' & \\multicolumn{2}{c}{Data} & \\multicolumn{2}{c}{Model} \\\\',
            '\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}', 'Convention & same page & different pages & same page & different pages \\\\', '\\midrule']
     S, D, Ms, Md = [], [], [], []
     for k in conv:

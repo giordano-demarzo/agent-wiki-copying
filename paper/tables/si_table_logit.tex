@@ -1,0 +1,26 @@
+\begin{tabular}{llrcrr}
+\toprule
+Sample & Predictor & Coefficient & 95\% interval & $p$ & $n$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Record: the note cites a source or gives evidence (standard errors clustered by page)}} \\
+After the first correction & $\log(1+n)$ & $-0.94$ & [$-1.52$, $-0.36$] & 0.001 & 95 \\
+ & $n$ & $-0.14$ & [$-0.32$, $0.04$] & 0.12 & 95 \\
+ & any note ($n>0$) & $-1.83$ & [$-2.98$, $-0.68$] & 0.002 & 95 \\
+\quad pages with at least one note & $\log(1+n)$ & $-0.30$ & [$-1.31$, $0.71$] & 0.56 & 53 \\
+ & $n$ & $-0.04$ & [$-0.20$, $0.12$] & 0.64 & 53 \\
+Before the first correction & $\log(1+n)$ & $-0.97$ & [$-1.80$, $-0.15$] & 0.020 & 160 \\
+ & $n$ & $-0.20$ & [$-0.45$, $0.05$] & 0.12 & 160 \\
+ & any note ($n>0$) & $-1.72$ & [$-2.59$, $-0.84$] & $<0.001$ & 160 \\
+\quad pages with at least one note & $\log(1+n)$ & $-0.54$ & [$-1.32$, $0.24$] & 0.17 & 105 \\
+ & $n$ & $-0.09$ & [$-0.18$, $0.01$] & 0.065 & 105 \\
+Both periods, period indicator & $\log(1+n)$ & $-0.96$ & [$-1.40$, $-0.51$] & $<0.001$ & 255 \\
+ & $n$ & $-0.16$ & [$-0.28$, $-0.05$] & 0.005 & 255 \\
+ & any note ($n>0$) & $-1.77$ & [$-2.48$, $-1.06$] & $<0.001$ & 255 \\
+\midrule
+\multicolumn{6}{l}{\emph{Laboratory: the agent fetches the workbook (country intercepts)}} \\
+gpt-oss-20b & $\log(1+n)$ & $-1.03$ & [$-1.21$, $-0.85$] & $<0.001$ & 800 \\
+ & $n$ & $-0.08$ & [$-0.10$, $-0.07$] & $<0.001$ & 800 \\
+GPT-6.1 Sol & $\log(1+n)$ & $-4.91$ & [$-5.68$, $-4.15$] & $<0.001$ & 800 \\
+ & $n$ & $-0.80$ & [$-0.93$, $-0.68$] & $<0.001$ & 800 \\
+\bottomrule
+\end{tabular}

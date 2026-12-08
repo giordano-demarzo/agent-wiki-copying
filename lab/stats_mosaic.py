@@ -31,14 +31,18 @@ def one(args):
     return out
 
 
-def main():
+def compute():
+    """Per-run results of the model, the fitted priors and the cached forms of the record."""
     forms = load_cache('forms.pkl')
-    mc = load_cache('model.pkl')
-    par = mc['par']
-    conv = {n: forms['fits'][n] for n in forms['keep']}
-    conv = {k: (float(v[0]), float(v[1])) for k, v in conv.items()}
+    par = load_cache('model.pkl')['par']
+    conv = {k: (float(v[0]), float(v[1])) for k, v in ((n, forms['fits'][n]) for n in forms['keep'])}
     with Pool(8) as pool:
         res = pool.map(one, [(par, seed, conv) for seed in range(md.RUNS)])
+    return forms, conv, res
+
+
+def main():
+    forms, conv, res = compute()
     lines = ['', '=' * 100, '10. The mosaic of conventions: P(two uses take the same form), same page against different pages']
     pw = {p['name']: p for p in forms['patchwork']}
     S, D, s_m, d_m = [], [], [], []

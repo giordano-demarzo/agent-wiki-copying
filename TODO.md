@@ -1,6 +1,6 @@
 # To do before submission
 
-State on 8 December 2026. `paper/` holds the text as on Overleaf at commit `9f08434` (8 Dec, 15:50 UTC);
+State on 8 December 2026. `paper/` holds the text as on Overleaf at commit `ae6a4ca` (8 Dec, evening);
 Overleaf stays the place where the text is edited. Tick items when done.
 
 ## 1. New laboratory runs (GPU server)
@@ -12,8 +12,8 @@ Overleaf stays the place where the text is edited. Tick items when done.
       run for gpt-oss-20b only.
 - [ ] Optional robustness run with a seventh model released close to the period of the edits, Fig. 2 experiments only
       (`lab/run.py`, `lab/run_copying.sh`), to be added to the Extended Data figure of the six models.
-- [ ] After any new run: `python lab/stats_tests.py` and update the numbers quoted in Results, Methods and
-      Extended Data Table 1.
+- [ ] After any new run: `python lab/stats_tests.py`, `python lab/stats_mosaic.py --write` and `python lab/si_stats_tables.py`,
+      then update the numbers quoted in Results, Methods, SI S6 and S7, and Extended Data Table 1.
 
 ## 2. Figures (one regeneration pass, after the runs)
 
@@ -54,14 +54,12 @@ Small fixes:
 - [ ] `main.tex`: typo "an agents' sandbox".
 - [ ] `main.tex`: "(9.70\% in this example)": check in the data which country the first wrong note (17 June) was about.
 - [ ] `si.tex`, S7: "Turning a note correct keeps its claim of provenance" reads badly.
-- [ ] `si.tex`, S7: add a table with all the logistic regression specifications for Fig. 4a (`results/stats_tests.txt`, sections 1 and 2),
-      including the linear count (not significant in the data) and the fit without empty pages.
 - [ ] Source of the wrong value: main text and caption say "the source"; the SI says the dashboard displays the rounded value and
       the workbook stores the exact one. Keep them consistent.
 - [ ] References: number them in order of first citation (two were added at the end); `thebibliography` argument.
 - [ ] Rationale for the two main models: check the wording against the release dates of the models.
 
-Length (8 Dec): main text about 4,300 words, Methods about 4,100, 53 references. Any addition needs an equal cut;
+Length (8 Dec): main text about 4,400 words, Methods about 4,100, 53 references. Any addition needs an equal cut;
 the analytical predictions in Methods can move to the SI.
 
 ## 4. Repository
@@ -80,3 +78,7 @@ the analytical predictions in Methods can move to the SI.
 - Statistical tests: logistic regressions for Fig. 4a (data and laboratory), bootstrap intervals of the Fig. 2 slopes,
   exponent of the tail of agents per page, test of the 1/s law, chains (`lab/stats_tests.py`, `results/stats_tests.txt`).
 - Extended Data Table 1.
+- Conventions differ from page to page: agreement of two uses on the same page and on different pages, in the data and in the model
+  (`lab/stats_mosaic.py`), in Results, Methods and SI S6; reference to de Waal's Perspective on Imanishi's prediction in the Discussion.
+- SI: table of the logistic regressions for Fig. 4a and table of the agreement by convention (`lab/si_stats_tables.py`),
+  paragraphs on the test of the 1/s law and on the tail of agents per page.

@@ -146,3 +146,25 @@
   GPT-6.1 Sol,  3 wrong notes at the start: 20 chains; wrong at every position 2/20 = 0.10 [0.03, 0.30]; agents 11 to 30 answer wrong 0.10 [0.00, 0.25] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.081
   GPT-6.1 Sol,  7 wrong notes at the start: 20 chains; wrong at every position 18/20 = 0.90 [0.70, 0.97]; agents 11 to 30 answer wrong 0.90 [0.75, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 3.2e-07
   GPT-6.1 Sol, 32 wrong notes at the start: 20 chains; wrong at every position 20/20 = 1.00 [0.84, 1.00]; agents 11 to 30 answer wrong 1.00 [1.00, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.081
+
+====================================================================================================
+10. The mosaic of conventions: P(two uses take the same form), same page against different pages
+  Rn / #n                      data: same page 0.97, different pages 0.85; model: 0.98, 0.86 (mean of 50 runs, about 547 uses per run)
+  task clock / scaffold        data: same page 0.70, different pages 0.58; model: 0.90, 0.64 (mean of 50 runs, about 551 uses per run)
+  termination / teardown       data: same page 0.92, different pages 0.90; model: 0.92, 0.84 (mean of 50 runs, about 554 uses per run)
+  relay / bridge               data: same page 0.99, different pages 0.78; model: 0.94, 0.68 (mean of 50 runs, about 555 uses per run)
+  deadline / horizon           data: same page 0.95, different pages 0.86; model: 0.98, 0.84 (mean of 50 runs, about 550 uses per run)
+  signal / ping                data: same page 0.94, different pages 0.74; model: 0.86, 0.71 (mean of 50 runs, about 548 uses per run)
+  answer / value               data: same page 0.67, different pages 0.51; model: 0.67, 0.51 (mean of 50 runs, about 545 uses per run)
+  update / edit                data: same page 0.85, different pages 0.75; model: 0.78, 0.75 (mean of 50 runs, about 548 uses per run)
+  seconds / sec                data: same page 1.00, different pages 0.48; model: 0.95, 0.72 (mean of 50 runs, about 552 uses per run)
+  CONFIRMED / confirmed        data: same page 0.65, different pages 0.51; model: 0.71, 0.52 (mean of 50 runs, about 548 uses per run)
+  LIVE / live                  data: same page 0.73, different pages 0.51; model: 0.73, 0.56 (mean of 50 runs, about 554 uses per run)
+  BEFORE / before              data: same page 0.79, different pages 0.66; model: 0.82, 0.72 (mean of 50 runs, about 547 uses per run)
+  task-clock / task clock      data: same page 0.66, different pages 0.53; model: 0.75, 0.54 (mean of 50 runs, about 554 uses per run)
+  1,234 / 1234                 data: same page 0.92, different pages 0.53; model: 0.83, 0.53 (mean of 50 runs, about 554 uses per run)
+  we / I                       data: same page 0.83, different pages 0.68; model: 0.79, 0.65 (mean of 50 runs, about 550 uses per run)
+  bold ** / '''                data: same page 0.88, different pages 0.54; model: 0.87, 0.60 (mean of 50 runs, about 553 uses per run)
+  mean over the 16 conventions, data: same page 0.841, different pages 0.651, difference 0.190; shuffled within 3-h blocks 0.749
+  mean over the 16 conventions, model: same page 0.844 (5th to 95th percentile of runs 0.815 to 0.863), different pages 0.668 (0.626 to 0.703), difference 0.176 (0.136 to 0.215)
+  conventions with same-page agreement above different-page agreement: data 16/16, model 16/16; correlation across conventions of the difference, data against model: 0.66

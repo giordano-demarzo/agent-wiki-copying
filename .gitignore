@@ -39,3 +39,4 @@ lab/logs/
 
 # notebook autosaves
 .ipynb_checkpoints/
+!results/stats_tests.txt

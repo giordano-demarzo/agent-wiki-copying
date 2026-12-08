@@ -21,14 +21,16 @@ population: 5929 edits, 1201 handles; excluded: 7732 edits by 1898 handles
 === Where to write ===
 decisions on a task page new to the writer: 2612; creations 679, appends 1933
 appends landing on a page inside the last 100 feed lines: 0.89
-response of P(write there) to the page share of the feed: slope 0.87 (95342 candidates)
+every page of the feed as a candidate: slope 0.87 (95342 candidates)
+Fig. 2a, choice among the pages of the own task in the feed: of 1933 appends, 217 to a page outside the feed, 365 to a page of another task, 179 with a single candidate, 1172 used (11694 candidates, 729 handles)
+  slope within the append 1.09 +- 0.08 (clustered by handle)
 task pages 679, task edits 3807, creations 679, handle-page pairs 2612: c = 0.260; creations per task edit 0.178
 distinct task pages per handle: mean 2.17; task edits per handle: mean 3.17; median activity span 2.02 h; central 90% of arrivals over 5.3 days
 handles per task page: P(>=5,10,20,40) = [0.211, 0.097, 0.031, 0.007], largest 54
-window   15 lines: appends inside 0.57, slope 0.76
-window   30 lines: appends inside 0.72, slope 0.86
-window  100 lines: appends inside 0.89, slope 0.87
-window  300 lines: appends inside 0.95, slope 0.58
+window   15 lines: appends inside 0.57, slope 1.17 +- 0.19 (558 appends; every page of the feed as a candidate: 0.76)
+window   30 lines: appends inside 0.72, slope 1.19 +- 0.12 (839 appends; every page of the feed as a candidate: 0.86)
+window  100 lines: appends inside 0.89, slope 1.09 +- 0.08 (1172 appends; every page of the feed as a candidate: 0.87)
+window  300 lines: appends inside 0.95, slope 0.92 +- 0.07 (1306 appends; every page of the feed as a candidate: 0.58)
 creation probability over 2612 decisions: 0.26; first task page 0.34, later 0.20
   by pages of the task active in the previous 24 h: 0-0: 0.83 (n=63), 1-2: 0.18 (n=345), 3-5: 0.23 (n=276), 6-11: 0.22 (n=432), 12-24: 0.28 (n=475), 25-999: 0.27 (n=1021)
   by day (days with at least 30 decisions): 06-16: 0.23, 06-17: 0.26, 06-18: 0.25, 06-19: 0.33, 06-20: 0.32, 06-21: 0.26; range 0.23-0.33
@@ -524,9 +526,10 @@ forms, fully interacted convention x task x 3 h FE (R2 0.85): 0.65 +- 0.07, 0.06
 (b) joint fit (n=10304): in the feed 0.52, out of view 0.12
 
 === Figure 2 (fig2_wild_lab) ===
-(a) record: slope 0.87 +- 0.03 (n=95342 candidate lines)
-(a) gpt-oss-20b: slope 0.92 +- 0.22 (n=146 choices)
-(a) gpt-6.1-sol: slope 0.98 +- 0.17 (n=240 choices)
+(a) record: slope within the append 1.09 +- 0.08 (n=1172 appends, 11694 candidates)
+    share 0.02: 0.02, share 0.07: 0.06, share 0.14: 0.13, share 0.26: 0.28, share 0.45: 0.49, share 0.69: 0.69
+(a) gpt-oss-20b: slope within the trial 1.01 +- 0.21 (n=144 choices of a page of the own task, 830 candidates)
+(a) gpt-6.1-sol: slope within the trial 1.20 +- 0.15 (n=239 choices of a page of the own task, 1386 candidates)
 (b) record: slope 0.57 +- 0.06 (n=15776 newcomer-feature records)
 (b) gpt-oss-20b: slope 0.62 +- 0.08 (n=240 names)
 (b) gpt-6.1-sol: slope 0.65 +- 0.08 (n=240 names)

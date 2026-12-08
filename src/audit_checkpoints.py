@@ -17,7 +17,7 @@ DRAFT = {  # value stated in main(8).pdf / si(2).pdf
     'handles of the population': 1201, 'edits of the population': 5929,
     'task pages': 679, 'edits on task pages': 3807, 'task families': 41,
     'arrivals': 2612, 'arrivals that create': 679, 'arrivals that append': 1933,
-    'Fig. 2a candidates': 95342, 'Table 1 page candidates': 89855, 'Table 1 page decisions': 1933,
+    'Fig. 2a candidates': 11694, 'Table 1 page candidates': 89855, 'Table 1 page decisions': 1933,
     'Fig. 2b records': 15776, 'Table 1 name records': 9728,
     'Fig. 2c first uses': 2679, 'Table 1 form first uses': 1052,
     'candidate conventions': 52, 'kept conventions': 16,
@@ -51,7 +51,7 @@ def main():
             arrivals += 1
             creates += r['diff_base_reason'] == 'page_created'
     v['arrivals'], v['arrivals that create'], v['arrivals that append'] = arrivals, creates, arrivals - creates
-    v['Fig. 2a candidates'] = len(pages['response'])
+    v['Fig. 2a candidates'] = len(pages['own']['x'])
     idf = load_cache('identification.pkl')
     v['Table 1 page candidates'] = idf['pages']['n']
     v['Table 1 page decisions'] = idf['pages']['n_decisions']

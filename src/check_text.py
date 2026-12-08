@@ -291,7 +291,7 @@ def checks(v):
         (S, r'For names the feed carries (0\.\d+), the authors of the first page (0\.\d+), the task-mates out of view (0\.\d+) and other tasks (0\.\d+)\. Here the coefficient of the task-mates out of view is larger than in the population, where it is (0\.\d+)',
          [v['full_names'][1], v['full_names'][0], v['full_names'][2], v['full_names'][3], v['out_pop']]),
         # SI: S2
-        (S, r'rises from (\d+)\\% at 15 lines to (\d+)\\% at 30, (\d+)\\% at 100 and (\d+)\\% at 300, and the fitted slope is (0\.\d+), (0\.\d+), (0\.\d+) and (0\.\d+)',
+        (S, r'rises from (\d+)\\% at 15 lines to (\d+)\\% at 30, (\d+)\\% at 100 and (\d+)\\% at 300, and the fitted slope is (\d\.\d+), (\d\.\d+), (\d\.\d+) and (\d\.\d+)',
          [v['inside_15'], v['inside_30'], v['inside_100'], v['inside_300'], v['slope_15'], v['slope_30'], v['slope_100'], v['slope_300']]),
         (S, r'30 lines & (0\.\d+) & (0\.\d+) & (0\.\d+) & (0\.\d+) & \d+ \\\\.*?100 lines & (0\.\d+) & (0\.\d+) & (0\.\d+) & (0\.\d+) & \d+ \\\\.*?300 lines & (0\.\d+) & (0\.\d+) & (0\.\d+) & (0\.\d+) & \d+ \\\\.*?1,000 lines & (0\.\d+) & (0\.\d+) & (0\.\d+) & (0\.\d+) & \d+ \\\\.*?Record \(observed\) & (0\.\d+) & (0\.\d+) & (0\.\d+) & (0\.\d+) & \d+ \\\\',
          [*v['mw_30'], *v['mw_100'], *v['mw_300'], *v['mw_1000'], *v['p_tail']]),

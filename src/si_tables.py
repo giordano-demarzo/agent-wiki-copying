@@ -239,7 +239,8 @@ def table_samples():
     d = load_cache('identification.pkl')
     n_view = int((~np.isnan(names['records']['view'])).sum())
     n_first = sum(len(v) for v in forms['by_class'].values())
-    rows = [('Fig.~2a, where to write', 'candidate page of an append', 'every distinct page in the last 100 feed lines', f'{len(pages["response"]):,}'),
+    rows = [('Fig.~2a, where to write', 'candidate page of an append', 'pages of the own task in the last 100 feed lines, new to the handle; '
+             f'{pages["own"]["counts"]["used"]:,} appends to one of at least two such pages', f'{len(pages["own"]["x"]):,}'),
             ('Table~1A, where to write', 'candidate page of an arrival', 'task pages in the last 100 feed lines and earlier pages of the own task; '
              f'{d["pages"]["n_decisions"]:,} arrivals ({d["pages"].get("n_outside", 0)} appends whose chosen page is not a candidate left out)', f'{d["pages"]["n"]:,}'),
             ('Fig.~2b, how to sign', 'newcomer $\\times$ name feature', 'complete feed; at least two task-mates in the feed', f'{n_view:,}'),

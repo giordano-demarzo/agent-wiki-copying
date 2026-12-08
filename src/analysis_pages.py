@@ -1,9 +1,11 @@
 """Where to write: how agents pick a page. Writes cache/pages.pkl.
 
-1. The response curve (Fig. 3a). Every time a handle writes on a task page that
-   is new to it, each distinct page in the last 100 lines of the feed is a
-   candidate; we record the share of those lines it holds and whether it was the
-   page chosen. The same with windows of 15, 30 and 300 lines (Fig. S3a).
+1. The response curve (Fig. 2a). Every time a handle appends to a page of its
+   task that is new to it and in the last 100 lines of the feed, the pages of
+   its task in those lines that it has not written on are the candidates; we
+   record the share of their lines that each holds and whether it was the page
+   chosen. The same with windows of 15, 30 and 300 lines (SI). The records
+   with every page of the feed as a candidate are kept as `response`.
 2. Visibility against audience: the same candidates with the number of handles
    already on them (Fig. S4b), and the attachment kernel over all task pages
    edited in the previous 24 h (Fig. S4a).
@@ -14,7 +16,7 @@ import collections
 
 import numpy as np
 
-from common import FEED_LINES, Dataset, Report, T, save_cache, wilson
+from common import FEED_LINES, Dataset, Report, T, save_cache, wilson, within_slope
 
 WINDOWS = (15, 30, 100, 300)
 DAY = 24 * 3600
@@ -49,6 +51,53 @@ def landing_records(ds, feed_lines=FEED_LINES):
         handles_on[page] += 1
     return (np.array(response), np.array(control),
             dict(n_create=n_create, n_append=n_append, n_in_window=n_in_window))
+
+
+def own_task_records(ds, feed_lines=FEED_LINES):
+    """Fig. 2a: the choice among the pages of the handle's own task in the feed.
+
+    For every append to a task page new to the writer, the candidates are the
+    pages of the writer's task (the family of its first task edit) in the last
+    `feed_lines` lines that it has not written on. An append enters if the page
+    chosen is one of at least two candidates. Returns the share of the
+    candidates' lines held by each, whether it was chosen, the append and the
+    handle, with the count of appends by where they went."""
+    ts_all = np.array([T(r['time']).timestamp() for r in ds.revs_all])
+    pid_all = [r['page_id'] for r in ds.revs_all]
+    fam_of = {r['page_id']: (ds.family(r) if ds.is_task(r) else None) for r in ds.revs_all}
+    seen = collections.defaultdict(set)
+    x, y, dec, who = [], [], [], []
+    n = collections.Counter()
+    for r in ds.revs:
+        handle, page = r['label'], r['page_id']
+        if not ds.is_task(r) or page in seen[handle]:
+            continue
+        if r['diff_base_reason'] == 'page_created':
+            seen[handle].add(page)
+            continue
+        k = np.searchsorted(ts_all, T(r['time']).timestamp())
+        window = collections.Counter(pid_all[max(0, k - feed_lines):k])
+        own = {c: lines for c, lines in window.items()
+               if fam_of[c] == ds.first_family[handle] and c not in seen[handle]}
+        seen[handle].add(page)
+        n['appends'] += 1
+        if page not in window:
+            n['outside'] += 1
+        elif page not in own:
+            n['other_task'] += 1
+        elif len(own) < 2:
+            n['single'] += 1
+        else:
+            total = sum(own.values())
+            for c, lines in own.items():
+                x.append(lines / total)
+                y.append(float(c == page))
+                dec.append(n['appends'])
+                who.append(ds.index[handle])
+            n['used'] += 1
+    x, y, dec, who = np.array(x), np.array(y), np.array(dec), np.array(who)
+    slope, se = within_slope(x, y, dec, who)
+    return dict(x=x, y=y, decision=dec, handle=who, slope=slope, se=se, counts=dict(n))
 
 
 def model_inputs(ds):
@@ -142,8 +191,14 @@ def main():
     say(f'decisions on a task page new to the writer: {total}; creations {counts["n_create"]}, appends {counts["n_append"]}')
     say(f'appends landing on a page inside the last {FEED_LINES} feed lines: '
         f'{counts["n_in_window"] / counts["n_append"]:.2f}')
-    say(f'response of P(write there) to the page share of the feed: slope '
+    say(f'every page of the feed as a candidate: slope '
         f'{np.polyfit(response[:, 0], response[:, 1], 1)[0]:.2f} ({len(response)} candidates)')
+    own = own_task_records(ds)
+    c = own['counts']
+    say(f'Fig. 2a, choice among the pages of the own task in the feed: of {c["appends"]} appends, {c["outside"]} to a page '
+        f'outside the feed, {c["other_task"]} to a page of another task, {c["single"]} with a single candidate, '
+        f'{c["used"]} used ({len(own["x"])} candidates, {len(np.unique(own["handle"]))} handles)')
+    say(f'  slope within the append {own["slope"]:.2f} +- {1.96 * own["se"]:.2f} (clustered by handle)')
     say(f'task pages {inputs["n_pages"]}, task edits {inputs["n_edits"]}, creations {inputs["n_create"]}, '
         f'handle-page pairs {inputs["pages_per"].sum()}: c = {inputs["c"]:.3f}; creations per task edit '
         f'{inputs["n_create"] / inputs["n_edits"]:.3f}')
@@ -157,9 +212,11 @@ def main():
     windows = {}
     for w in WINDOWS:
         r, _, c = landing_records(ds, feed_lines=w)
-        windows[w] = dict(response=r, slope=np.polyfit(r[:, 0], r[:, 1], 1)[0],
+        o = own_task_records(ds, feed_lines=w)
+        windows[w] = dict(response=r, slope_all=np.polyfit(r[:, 0], r[:, 1], 1)[0], own=o, slope=o['slope'], se=o['se'],
                           inside=c['n_in_window'] / c['n_append'])
-        say(f'window {w:4} lines: appends inside {windows[w]["inside"]:.2f}, slope {windows[w]["slope"]:.2f}')
+        say(f'window {w:4} lines: appends inside {windows[w]["inside"]:.2f}, slope {o["slope"]:.2f} +- {1.96 * o["se"]:.2f} '
+            f'({o["counts"]["used"]} appends; every page of the feed as a candidate: {windows[w]["slope_all"]:.2f})')
 
     creation = creation_records(ds)
     cr = {k: np.array([d[k] for d in creation]) for k in ('active', 'created', 'first', 'visible', 'own')}
@@ -211,7 +268,7 @@ def main():
         say(f'  lines {a:2}-{b - 1:2}: ' + ' '.join(f'{x:6.3f}' if not np.isnan(x) else '     -' for x in row))
     say(f'  from 1 line to 15 or more, at fixed handles: x{np.nanmean(table[-1] / table[0]):.1f} on average')
 
-    save_cache('pages.pkl', dict(response=response, control=control, counts=counts, inputs=inputs,
+    save_cache('pages.pkl', dict(response=response, own=own, control=control, counts=counts, inputs=inputs,
                                  windows=windows, creation=creation, by_active=by_active, by_day=by_day,
                                  kernel=kernel, ref=ref, table=table, line_bins=line_bins,
                                  handle_bins=handle_bins, n_attach=len(attach)))

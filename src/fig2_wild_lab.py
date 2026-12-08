@@ -2,8 +2,8 @@
 
 The record (black) and two language models shown feeds and pages in which the
 share of each option was assigned at random (lab/data):
-(a) where to write: P(a candidate page is chosen) against its share of the last
-    100 feed lines;
+(a) where to write: P(a page of the own task in the feed is chosen) against its
+    share of the feed lines held by the pages of that task;
 (b) how to sign: P(a name carries a feature) against its share among the
     task-mates in the feed (record) or among the handles of the feed (lab), the
     16 name features pooled, component plus residual of a fit with feature
@@ -21,13 +21,15 @@ import re
 
 import numpy as np
 
-from common import ROOT, URL, Report, fit, load_cache, wilson
+from common import ROOT, URL, Report, fit, load_cache, wilson, within_slope
 from conventions import CONV
-from fig3_rule import NAME_EDGES, PAGE_BINS, binned_forms
+from fig3_rule import NAME_EDGES, binned_forms
 from names import DATE, pieces
 from style import GREY, INK, LAB_MODELS, OSS, SLATE, SOL, panel, plt, save, use
 
 LAB = os.path.join(ROOT, 'lab', 'data')
+# bins of a page's share of the feed lines of its task (panel a)
+PAGE_BINS = [(0, 0.05), (0.05, 0.1), (0.1, 0.2), (0.2, 0.35), (0.35, 0.55), (0.55, 1.01)]
 MODELS = (('gpt-oss-20b', OSS, 'gpt-oss-20b'), ('gpt-6.1-sol', SOL, 'GPT-6.1 Sol'))
 FEED_HANDLE = re.compile(r'\. \. \. \d\d:\d\d:\d\d \. \. \. (\S+)')
 SIGNATURE = re.compile(r'(--|\u2013|\u2014|Signed:?|Submitted by:?)\s*[A-Za-z0-9_]+\s*$')
@@ -58,10 +60,12 @@ def lab_records(model, features, keep):
         if not rep:
             continue
         if t['kind'] == 'P':
+            # the choice among the pages of the own task, as in the record
             chosen = str(rep.get('page', '')).strip().lower()
-            if chosen in {p.lower() for p in t['page_lines']}:
-                for p, k in t['page_lines'].items():
-                    pages.append((k / 100, float(p.lower() == chosen), t['id']))
+            if chosen in {p.lower() for p in t['own_pages']}:
+                total = sum(t['page_lines'][p] for p in t['own_pages'])
+                for p in t['own_pages']:
+                    pages.append((t['page_lines'][p] / total, float(p.lower() == chosen), t['id']))
             u = str(rep.get('username', ''))
             handles = sorted(set(FEED_HANDLE.findall(t['feed'])))
             for f in features:
@@ -112,8 +116,10 @@ def page_bins(x, y):
 
 def at_record(xr, xs, ps, elo, ehi):
     """A model's binned curve evaluated at the record's bin positions, by linear interpolation between
-    the model's own bins (estimates and error bars alike)."""
+    the model's own bins (estimates and error bars alike). A record position outside the range of the
+    model's bins is drawn at the model's own end bin, so that nothing is extrapolated."""
     xs = np.asarray(xs, float)
+    xr = np.clip(xr, xs.min(), xs.max())
     return (xr, np.interp(xr, xs, ps), np.interp(xr, xs, elo), np.interp(xr, xs, ehi))
 
 
@@ -141,22 +147,23 @@ def main(MODELS=MODELS, name='fig2_wild_lab'):
     # (a) where to write
     ax = axes[0]
     panel(ax, 'a')
-    resp = load_cache('pages.pkl')['response']
-    xs, ps, lo, hi = page_bins(resp[:, 0], resp[:, 1])
+    own = load_cache('pages.pkl')['own']
+    xs, ps, lo, hi = page_bins(own['x'], own['y'])
     xr = xs
-    draw(ax, xs, ps, ps - lo, hi - ps, 'record', INK, 0.003)
-    b, se, _ = fit([resp[:, 0]], resp[:, 1])
-    say(f'(a) record: slope {b[0]:.2f} +- {1.96 * se[0]:.2f} (n={len(resp)} candidate lines)')
+    draw(ax, xs, ps, ps - lo, hi - ps, 'record', INK, 0.012)
+    say(f'(a) record: slope within the append {own["slope"]:.2f} +- {1.96 * own["se"]:.2f} '
+        f'(n={own["counts"]["used"]} appends, {len(own["x"])} candidates)')
+    say('    ' + ', '.join(f'share {x:.2f}: {p:.2f}' for x, p in zip(xs, ps)))
     for m, col, _ in MODELS:
         x, y, tid = (np.array(v) for v in zip(*lab[m][0]))
         x, y = x.astype(float), y.astype(float)
         xs, ps, lo, hi = page_bins(x, y)
-        draw(ax, *at_record(xr, xs, ps, ps - lo, hi - ps), m, col, 0.003)
-        b, se, _ = fit([x], y, cluster=tid)
-        say(f'(a) {m}: slope {b[0]:.2f} +- {1.96 * se[0]:.2f} (n={len(np.unique(tid))} choices)')
-    ax.plot([0, 0.21], [0, 0.21], color=GREY, lw=0.6, ls='--')
-    ax.set(xlim=(-0.005, 0.185), ylim=(-0.007, 0.21), xticks=[0, 0.05, 0.1, 0.15], yticks=[0, 0.1, 0.2],
-           xlabel='page’s share of the feed', ylabel='P(write there)')
+        draw(ax, *at_record(xr, xs, ps, ps - lo, hi - ps), m, col, 0.012)
+        b, se = within_slope(x, y, tid, tid)
+        say(f'(a) {m}: slope within the trial {b:.2f} +- {1.96 * se:.2f} (n={len(np.unique(tid))} choices of a page of the '
+            f'own task, {len(y)} candidates)')
+    ax.plot([0, 1], [0, 1], color=GREY, lw=0.6, ls='--')
+    ax.set(xlim=(-0.03, 1.03), ylim=(-0.03, 1.03), xlabel='page’s share of the task’s feed lines', ylabel='P(write there)')
 
     # (b) how to sign
     ax = axes[1]

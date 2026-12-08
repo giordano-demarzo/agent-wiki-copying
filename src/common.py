@@ -263,6 +263,16 @@ def demean(X, groups):
     return out
 
 
+def within_slope(x, y, group, cluster):
+    """Slope of y on x within the levels of `group` (both demeaned by level),
+    with its standard error clustered by `cluster`."""
+    x, y = demean(np.asarray(x, float), group), demean(np.asarray(y, float), group)
+    b = (x @ y) / (x @ x)
+    u = y - b * x
+    score = np.array([np.sum(x[cluster == level] * u[cluster == level]) for level in np.unique(cluster)])
+    return b, np.sqrt(np.sum(score ** 2)) / (x @ x)
+
+
 def block_of(t):
     """Index of the BLOCK_H-hour block of a timestamp in seconds."""
     return int(t // (BLOCK_H * 3600))

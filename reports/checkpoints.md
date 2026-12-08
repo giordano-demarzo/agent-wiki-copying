@@ -14,7 +14,7 @@
 | arrivals | 2612 | 2612 | ok |
 | arrivals that create | 679 | 679 | ok |
 | arrivals that append | 1933 | 1933 | ok |
-| Fig. 2a candidates | 95342 | 95342 | ok |
+| Fig. 2a candidates | 11694 | 11694 | ok |
 | Table 1 page candidates | 87349 | 89855 | DIFFERENT |
 | Table 1 page decisions | 1894 | 1933 | DIFFERENT |
 | page appends left out (chosen page not a candidate) | 39 |  | ok |
@@ -28,7 +28,7 @@
 | OECD pages | 97 | 97 | ok |
 | OECD handles | 125 | 125 | ok |
 | padded uses after the first | 159 | 159 | ok |
-| chain decisions | 2400 | 2400 | ok |
+| chain decisions | 5400 | 2400 | DIFFERENT |
 | Fig. 4a agents per point | [100] | 100 | ok |
 | Fig. 4b agents per point (20 notes) | [125] | 125 | ok |
 | Fig. 4b countries | ['Czech Republic', 'Hungary', 'Poland', 'Slovak Republic', 'Slovenia'] |  | ok |

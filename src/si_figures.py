@@ -81,13 +81,13 @@ def fig_pages_windows():
     ax = axes[0]
     panel(ax, 'a')
     for (w, v), color in zip(d['windows'].items(), FOUR):
-        r = v['response']
-        xs, ps, lo, hi = curve(r[:, 0], r[:, 1], np.array([1, 2, 4, 8, 16, 64]) / w)
+        r = v['own']
+        xs, ps, lo, hi = curve(r['x'], r['y'], np.array([0, 0.05, 0.1, 0.2, 0.35, 0.55, 1.01]))
         errline(ax, xs, ps, lo, hi, fmt='o-', color=color, ms=2.6, label=f'{w} lines, slope {v["slope"]:.2f}')
-    ax.plot([0, 0.3], [0, 0.3], color=GREY, lw=0.6, ls='--')
-    ax.set_xlim(0, 0.3)
-    ax.set_ylim(0, 0.3)
-    ax.set_xlabel("page's share of the feed window")
+    ax.plot([0, 1], [0, 1], color=GREY, lw=0.6, ls='--')
+    ax.set_xlim(-0.03, 1.03)
+    ax.set_ylim(-0.03, 1.03)
+    ax.set_xlabel("page's share of the task's lines in the window")
     ax.set_ylabel('P(write there)')
     ax.legend(frameon=False, fontsize=5.2, loc='upper left')
     ax = axes[1]

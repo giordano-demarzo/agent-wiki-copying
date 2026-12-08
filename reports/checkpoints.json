@@ -73,8 +73,8 @@
  },
  {
   "quantity": "Fig. 2a candidates",
-  "found": 95342,
-  "draft": 95342,
+  "found": 11694,
+  "draft": 11694,
   "status": "ok"
  },
  {
@@ -157,9 +157,9 @@
  },
  {
   "quantity": "chain decisions",
-  "found": 2400,
+  "found": 5400,
   "draft": 2400,
-  "status": "ok"
+  "status": "DIFFERENT"
  },
  {
   "quantity": "Fig. 4a agents per point",

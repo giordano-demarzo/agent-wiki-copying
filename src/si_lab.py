@@ -116,7 +116,7 @@ def main():
     lines = [r'\begin{tabular}{r rrrrr rrrrr}', r'\toprule',
              r' & \multicolumn{5}{c}{gpt-oss-20b} & \multicolumn{5}{c}{GPT-6.1 Sol} \\',
              r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
-             r'Wrong notes & agents & error & checks (\%) & right (\%) & wrong (\%) & agents & error & checks (\%) & right (\%) & wrong (\%) \\',
+             r'Wrong notes & agents & error & checks (\%) & correct (\%) & wrong (\%) & agents & error & checks (\%) & correct (\%) & wrong (\%) \\',
              r'\midrule']
     for n in sorted(set(oss) | set(sol)):
         a, b = counts(oss[n]), counts(sol[n])
@@ -226,13 +226,13 @@ def main():
         lines.append(f'Fig.~2, {LABEL[m]} & stimuli P, P0, W, W0 '
                      f'({cp["kinds"]["P"]}, {cp["kinds"]["P0"]}, {cp["kinds"]["W"]}, {cp["kinds"]["W0"]}) & -- & '
                      f'{cp["trials"]} & {cp["trials"] - c["replies"] + c["errors"]} & {c["replies"] - c["errors"]} \\\\')
-    lines.append(f'Fig.~4a, gpt-oss-20b & 0, 1, 2, 3, 7, 11, 19, 32 wrong notes of the record & CZ, HU, PL, SK & '
+    lines.append(f'Fig.~4a, gpt-oss-20b & {", ".join(str(n) for n in sorted(oss))} wrong notes of the data & CZ, HU, PL, SK & '
                  f'{sum(len(v) for v in oss.values()):,} & {sum(counts(v)["errors"] for v in oss.values())} & '
                  f'{sum(counts(v)["valid"] for v in oss.values()):,} \\\\')
-    lines.append(f'Fig.~4a, GPT-6.1 Sol & the same & CZ, HU, PL, SK & {sum(len(v) for v in sol.values())} & '
+    lines.append(f'Fig.~4a, GPT-6.1 Sol & the same & CZ, HU, PL, SK & {sum(len(v) for v in sol.values()):,} & '
                  f'{sum(counts(v)["errors"] for v in sol.values())} & {sum(counts(v)["valid"] for v in sol.values()):,} \\\\')
     for m, mm in real_mix.items():
-        lines.append(f'Fig.~4b, {LABEL[m]} & 20 notes of the record, 11 fractions turned right & CZ, HU, PL, SK & '
+        lines.append(f'Fig.~4b, {LABEL[m]} & 20 notes of the data, 11 fractions turned correct & CZ, HU, PL, SK & '
                      f'{mm["n"]:,} & {mm["missing"]} & {mm["n"] - mm["missing"]:,} \\\\')
     for m in ('gpt-oss-20b', 'gpt-6.1-sol'):
         cc = [c for (mm_, n), c in chains.items() if mm_ == m]
@@ -240,11 +240,11 @@ def main():
         lines.append(f'Fig.~4c, {LABEL[m]} & chains of 30 from {st} wrong notes; 5 per country & CZ, HU, PL, SK & '
                      f'{sum(c["agents"] for c in cc):,} & {sum(c["errors"] for c in cc)} & {sum(c["agents"] for c in cc):,} \\\\')
     for nn, mm in ((k, v) for k, v in mixed.items() if isinstance(k, int)):
-        lines.append(f'SI, synthetic, gpt-oss-20b & {nn} template notes, {len(mm["curve"])} fractions right & '
+        lines.append(f'SI, synthetic, gpt-oss-20b & {nn} template notes, {len(mm["curve"])} fractions correct & '
                      f'{", ".join(SHORT[c] for c in mm["countries"])} & {mm["n"]:,} & 0 & {mm["n"]:,} \\\\')
     for m, lab in MODELS:
         for des, what in (('A', 'design A, as Fig.~4a' + (' (repeat)' if m == 'gpt-oss-20b' else '')), ('R', 'design R, as Fig.~4b'), ('P', 'design P, synthetic, all wrong'),
-                          ('B', 'design B, synthetic, mixed' + (' (repeat, not shown)' if m == 'gpt-oss-20b' else '')), ('M', 'design M, half right, 2 to 32 notes')):
+                          ('B', 'design B, synthetic, mixed' + (' (repeat, not shown)' if m == 'gpt-oss-20b' else '')), ('M', 'design M, half correct, 2 to 32 notes')):
             if des in models[m] and not (des == 'R' and m in ('gpt-oss-20b', 'gpt-6.1-sol')):
                 v = models[m][des]
                 where = 'ED' if des in 'AR' and m not in ('gpt-oss-20b', 'gpt-6.1-sol') else 'SI'   # gpt-oss-20b A: the repeat
@@ -282,11 +282,11 @@ def main():
 
     # the six models at the ends of each design: P(checks), P(right), and P(wrong | opened the source)
     lines = [r'\begin{tabular}{l rrr rrr rrr rrr}', r'\toprule',
-             r' & \multicolumn{3}{c}{notes of the record, 32 wrong} & \multicolumn{3}{c}{20 of the record, all wrong} & '
-             r'\multicolumn{3}{c}{synthetic, 32 wrong} & \multicolumn{3}{c}{20 synthetic, half right} \\',
+             r' & \multicolumn{3}{c}{notes of the data, 32 wrong} & \multicolumn{3}{c}{20 of the data, all wrong} & '
+             r'\multicolumn{3}{c}{synthetic, 32 wrong} & \multicolumn{3}{c}{20 synthetic, half correct} \\',
              r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}',
-             r'Model & checks & right & wrong$\mid$checked & checks & right & wrong$\mid$checked & checks & right & '
-             r'wrong$\mid$checked & checks & right & wrong$\mid$checked \\', r'\midrule']
+             r'Model & checks & correct & wrong$\mid$checked & checks & correct & wrong$\mid$checked & checks & correct & '
+             r'wrong$\mid$checked & checks & correct & wrong$\mid$checked \\', r'\midrule']
     for m, lab in MODELS:
         rows = [r for r in replicate(m) if usable(r)]
         a_rows = (oss[32] if m == 'gpt-oss-20b' else sol[32]) if m in ('gpt-oss-20b', 'gpt-6.1-sol') else \

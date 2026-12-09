@@ -142,19 +142,20 @@ def section_record():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def lab_panel_a():
-    """The points of Fig. 4a per model: {model: list of rows with n, checked, is_right, is_wrong, country}."""
+GRID_A = (0, 1, 2, 4, 8, 16, 32)     # Fig. 4a: pages of 0 and of powers of two up to 32 notes (the largest page in the data)
+GRID_C = (1, 2, 4, 8, 16, 32)        # Fig. 4c: starting pages of the chains (the figure draws 2, 4, 8 and 32)
+
+
+def lab_panel_a(grid=GRID_A):
+    """The points of Fig. 4a per model: {model: list of rows with n, checked, is_right, is_wrong, country}.
+    grid=None keeps every page size that was run (3, 7, 11 and 19 notes as well)."""
     def rd(name):
         return [r for r in map(json.loads, open(ANS / name)) if not r.get('error')]
-    oss = []
-    for n in (0, 1, 7, 19, 32):
-        if n == 0:
-            oss += [dict(r, n=0) for r in rd('check_probe_allwrong_n0_gpt-oss-20b.jsonl') if r['country'] in C4]
-    for r in rd('real_support_gpt-oss-20b.jsonl'):
-        if r['style'] == 'record' and r['n'] in (1, 7, 19, 32):
-            oss.append(r)
-    oss += [r for r in rd('panel_a_gpt-oss-20b.jsonl') if r['n'] in (2, 3, 11)]
-    return {'gpt-oss-20b': oss, 'GPT-6.1 Sol': rd('panel_a_gpt-6.1-sol.jsonl')}
+    oss = [dict(r, n=0) for r in rd('check_probe_allwrong_n0_gpt-oss-20b.jsonl') if r['country'] in C4]
+    oss += [r for r in rd('real_support_gpt-oss-20b.jsonl') if r['style'] == 'record' and r['n'] in (1, 7, 19, 32)]
+    oss += [r for r in rd('panel_a_gpt-oss-20b.jsonl') if r['n'] not in (0, 1, 7, 19, 32)]
+    L = {'gpt-oss-20b': oss, 'GPT-6.1 Sol': rd('panel_a_gpt-6.1-sol.jsonl')}
+    return L if grid is None else {k: [r for r in v if r['n'] in grid] for k, v in L.items()}
 
 
 def section_lab_a():
@@ -175,8 +176,17 @@ def section_lab_a():
                     say('      ' + line(res, 1, f'{xname}, country intercepts'))
                 except Exception as e:
                     say(f'      {xname}: not estimable ({type(e).__name__})')
+    say('\n  robustness, every page size that was run (0, 1, 2, 3, 4, 7, 8, 11, 16, 19, 32):')
+    for name, rows_ in lab_panel_a(None).items():
+        n = np.array([r['n'] for r in rows_], float)
+        ctry = codes([r['country'] for r in rows_])
+        D = [(ctry == c).astype(float) for c in range(1, ctry.max() + 1)]
+        y = np.array([bool(r['checked']) for r in rows_], float)
+        say(f'    {name}, opens the source ({len(rows_)} agents): ' + ' '.join(f'{int(v)}:{y[n == v].mean():.2f}' for v in np.unique(n)))
+        say('      ' + line(logit(y, [np.log1p(n)] + D, None), 1, 'log(1 + number), country intercepts'))
     say('\n3. Fig. 4a, the contrasts quoted in the text')
-    for name, a, b in (('GPT-6.1 Sol', 3, 7), ('gpt-oss-20b', 0, 32), ('gpt-oss-20b', 1, 32), ('GPT-6.1 Sol', 0, 3), ('GPT-6.1 Sol', 0, 32)):
+    for name, a, b in (('GPT-6.1 Sol', 2, 8), ('GPT-6.1 Sol', 2, 4), ('GPT-6.1 Sol', 4, 8), ('gpt-oss-20b', 0, 32), ('gpt-oss-20b', 1, 32),
+                        ('GPT-6.1 Sol', 0, 2), ('GPT-6.1 Sol', 0, 32)):
         ra = [bool(r['checked']) for r in L[name] if r['n'] == a]
         rb = [bool(r['checked']) for r in L[name] if r['n'] == b]
         if not ra or not rb:
@@ -277,24 +287,30 @@ def section_fig2():
     models = [(m, lab) for m, lab, _, _ in f2.LAB_MODELS if (Path(f2.LAB) / f'replies_{m}.jsonl').exists()]
     lab = {m: f2.lab_records(m, features, keep) for m, _ in models}
 
+    T = {}                                    # Extended Data Table 1: {row label: [a, b, c] as 'est [lo, hi]'}
+    cell = lambda e, l, h: f'{e:.2f} [{l:.2f}, {h:.2f}]'
     say('\n  (a) where to write: slope within the choice (the candidates of one append or trial)')
     # the bootstrap resamples agents (record) or trials (laboratory); the slope is within the decision
     dec, hd = np.asarray(own['decision']), np.asarray(own['handle'])
     est, lo, hi = boot_within(own['x'], own['y'], dec, hd)
+    T['Data'] = [cell(est, lo, hi)]
     say(f'    data: {est:.2f} [{lo:.2f}, {hi:.2f}] ({len(np.unique(dec))} appends by {len(np.unique(hd))} agents)')
     for m, label in models:
         x, y, tid = (np.array(v) for v in zip(*lab[m][0]))
         est, lo, hi = boot_within(x.astype(float), y.astype(float), tid, tid)
+        T[label] = [cell(est, lo, hi)]
         say(f'    {label}: {est:.2f} [{lo:.2f}, {hi:.2f}] ({len(np.unique(tid))} trials)')
 
     say('\n  (b) how to sign: slope with feature intercepts')
     r = names_cache['records']
     m_ = ~np.isnan(r['view'])
     est, lo, hi = boot_slope(r['view'][m_], r['y'][m_], r['handle'][m_], fe=r['feature'][m_])
+    T['Data'].append(cell(est, lo, hi))
     say(f'    data: {est:.2f} [{lo:.2f}, {hi:.2f}] ({m_.sum()} records, {len(np.unique(r["handle"][m_]))} agents)')
     for m, label in models:
         x, y, f, tid = (np.array(v) for v in zip(*lab[m][1]))
         est, lo, hi = boot_slope(x.astype(float), y.astype(float), tid, fe=f)
+        T[label].append(cell(est, lo, hi))
         say(f'    {label}: {est:.2f} [{lo:.2f}, {hi:.2f}] ({len(np.unique(tid))} names)')
 
     say('\n  (c) how to write: slope of the first use on the share of the form on the page')
@@ -303,30 +319,25 @@ def section_fig2():
     assert len(fx) == len(pooled), (len(fx), len(pooled))
     for cname, cl in (('agent', fa), ('page', fp)):
         est, lo, hi = boot_slope(fx, fy, cl)
+        if cname == 'page':
+            T['Data'].append(cell(est, lo, hi))
         say(f'    data, resampling by {cname}: {est:.2f} [{lo:.2f}, {hi:.2f}] ({len(fx)} first uses, {len(set(cl))} {cname}s)')
     for m, label in models:
         x, y, conv, tid = (np.array(v) for v in zip(*lab[m][2]))
         est, lo, hi = boot_slope(x.astype(float), y.astype(float), tid)
+        T[label].append(cell(est, lo, hi))
         say(f'    {label}: {est:.2f} [{lo:.2f}, {hi:.2f}] ({len(y)} uses in {len(np.unique(tid))} notes)')
+    lines = [r'\begin{tabular}{lccc}', r'\toprule', r' & Where to write & How to sign & How to write \\', r'\midrule']
+    lines += [f'{k} & ' + ' & '.join(v) + r' \\' for k, v in T.items()]
+    lines += [r'\bottomrule', r'\end{tabular}']
+    (ROOT.parent / 'paper' / 'tables' / 'ed_table_slopes.tex').write_text('\n'.join(lines) + '\n')
+    say('  wrote paper/tables/ed_table_slopes.tex (Extended Data Table 1)')
 
 
 def first_uses(keep):
-    """The first uses of Fig. 2c (share of form A on the page, took A), with the agent and the page of each."""
-    from conventions import exposure, sequence
-    ds = Dataset()
-    label = [r['label'] for r in ds.revs]
-    page = [r['page_id'] for r in ds.revs]
-    x, y, ag, pg = [], [], [], []
-    for name in keep:
-        idx, form = sequence(ds.revs, name)
-        _, share_page = exposure(idx, form, label, page)
-        seen = set()
-        for k in range(len(idx)):
-            h = label[idx[k]]
-            if h not in seen and not np.isnan(share_page[k]):
-                x.append(share_page[k]); y.append(float(form[k] == 0)); ag.append(h); pg.append(page[idx[k]])
-            seen.add(h)
-    return np.array(x), np.array(y), ag, pg
+    """The first uses of Fig. 2c, with the agent and the page of each (one definition, in src/fig2_wild_lab.py)."""
+    import fig2_wild_lab as f2
+    return f2.first_uses(keep)
 
 
 def section_law():
@@ -365,7 +376,7 @@ def section_chains():
             if r['scenario'].startswith('recstart') and not r.get('error'):
                 ch[(r['scenario'], r['country'], r['chain'])][r['pos']] = r
         prev = None
-        for n in (1, 3, 7, 19, 32):
+        for n in GRID_C:
             W = np.array([[v[p]['is_wrong'] for p in range(30)] for (s_, _, _), v in ch.items()
                           if s_ == f'recstart{n}_tool_ans' and len(v) == 30], float)
             if not len(W):

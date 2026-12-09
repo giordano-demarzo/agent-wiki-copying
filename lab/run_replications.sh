@@ -6,7 +6,7 @@
 set -u
 cd "$(dirname "$0")"
 mkdir -p logs
-source /opt/conda/etc/profile.d/conda.sh && conda activate llm-vllm
+export PATH=${VLLM_ENV:-/home/jovyan/envs/ilo-vllm}/bin:$PATH   # the vLLM environment (llm-vllm until Dec 2026)
 COMMON="--port 8011 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-auto-tool-choice"
 DESIGNS=${DESIGNS:-AB}
 PILOT=${PILOT:-5}

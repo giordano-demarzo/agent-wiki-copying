@@ -1,6 +1,7 @@
 """SI figure: the chains of Fig. 4c by chain. For each model and starting page, the share of agents 11 to 30 that
 answer wrong in every chain (dots, packed side by side; gpt-oss-20b to the left of each starting page, GPT-6.1 Sol to
-the right) and its mean over the 20 chains with a 95% bootstrap interval. gpt-oss-20b also has chains from 19 notes.
+the right) and its mean over the 20 chains with a 95% bootstrap interval, for the six starting pages 1, 2, 4, 8, 16
+and 32 (Fig. 4c draws 2, 4, 8 and 32; the earlier runs from 3, 7 and 19 notes are left out).
 Writes paper/figs/figS_chains.pdf and figures/figS_chains.png.
 """
 import sys
@@ -14,6 +15,8 @@ sys.path.insert(0, str(ROOT.parent / 'src'))
 from mock_fig4c_options import MODELS, chains, packed  # noqa: E402
 from style import panel, plt, use  # noqa: E402
 
+GRID_C = (1, 2, 4, 8, 16, 32)
+
 
 def main():
     use()
@@ -23,7 +26,7 @@ def main():
         C = chains(name)
         side = -1 if name == 'gpt-oss-20b' else 1
         xs, ys, lo, hi = [], [], [], []
-        for n in sorted(C):
+        for n in (n for n in GRID_C if n in C):
             late = C[n][:, 10:].mean(1)
             px, py = packed(late, np.log10(n), side)
             ax.plot(px, py, mk, color=col, ms=2.0, alpha=0.5, mew=0, zorder=2)
@@ -37,8 +40,8 @@ def main():
         ax.errorbar(xs, ys, yerr=[ys - lo, hi - ys], fmt=mk, color=col, ms=3.6, mec='white', mew=0.6, elinewidth=0.9,
                     capsize=0, zorder=5, label=label)
     ax.set_xscale('log')
-    ax.set_xticks([1, 3, 7, 19, 32])
-    ax.set_xticklabels(['1', '3', '7', '19', '32'])
+    ax.set_xticks(GRID_C)
+    ax.set_xticklabels([str(n) for n in GRID_C])
     ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.xaxis.set_minor_locator(plt.NullLocator())
     ax.set(xlim=(0.72, 45), ylim=(-0.05, 1.05), xlabel='wrong notes at the start', ylabel='P(answers wrong), agents 11-30')

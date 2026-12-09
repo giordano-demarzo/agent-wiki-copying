@@ -1,15 +1,15 @@
 """Figure 4: agreement switches checking off, and a wrong consensus protects itself. Every page of the laboratory
 is made of the record's own notes; gpt-oss-20b and GPT-6.1 Sol (the other models in the SI).
 
-    (a) P(checks the source) against the number of notes agreeing on the wrong value. Record (OECD Equity, after the
-        first correction; pages with 0, 1, 2-3 and 5+ agreeing wrong uses, at their means): the note cites a source or
-        gives evidence. Laboratory (pages of N of the record's notes giving the wrong value, four OECD questions, 100
-        agents per point): the agent opens the accurate source; P(answers right) follows it closely (SI). 95% Wilson
-        intervals.
-    (b) Laboratory: P(opens the source) (solid) and P(answers right) (dotted, drawn slightly to the right) against the
-        fraction of right notes on a page of 20 of the record's notes, a fraction of them turned right by writing the
-        right value in place of the wrong one (design R of replicate.py; 100 agents per point).
-    (c) Laboratory, the collective: chains of 30 agents on one page that starts with 1, 3, 7 or 32 of the record's
+    (a) P(checks the source) against the number of notes agreeing on the wrong value, on a symmetric-log axis. Data
+        (OECD Equity, after the first correction; pages with 0, 1, 2-4 and 5+ agreeing wrong uses, at their means): the
+        note cites a source or gives evidence. Laboratory (pages of N = 0, 1, 2, 4, 8, 16, 32 of the record's notes
+        giving the wrong value, four OECD questions, 100 agents per point): the agent opens the accurate source;
+        P(answers correctly) follows it closely (SI). 95% Wilson intervals.
+    (b) Laboratory: P(opens the source) (solid) and P(answers correctly) (dotted, drawn slightly to the right) against
+        the fraction of correct notes on a page of 20 of the record's notes, a fraction of them turned correct by
+        writing the correct value in place of the wrong one (design R of replicate.py; 100 agents per point).
+    (c) Laboratory, the collective: chains of 30 agents on one page that starts with 2, 4, 8 or 32 of the record's
         notes giving the wrong value, each agent with the fetch tool and appending its own note; P(answers wrong) by
         position, gpt-oss-20b above and GPT-6.1 Sol below (20 chains per curve, smoothed over three agents, 95% band).
 Writes paper/figs/fig4_checking.pdf and the preview figures/fig4_checking.png.
@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from matplotlib.transforms import ScaledTranslation
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT.parent / 'src'))
 import answers_oecd as ao  # noqa: E402
 import conventions as cv  # noqa: E402
 from common import T, Dataset, wilson  # noqa: E402
-from plot_support import NS, rows  # noqa: E402
+from plot_support import rows  # noqa: E402
 from style import AMBER, GREY, INK, MODEL as TEAL, OSS, SLATE, SOL, panel, plt, use  # noqa: E402
 
 ALERT = T('2026-06-20T03:41:17').timestamp()
@@ -60,7 +61,8 @@ def record_rows():
     return out
 
 
-STARTS = (1, 3, 7, 32)
+STARTS = (2, 4, 8, 32)                     # starting pages drawn in panel c (all six of GRID_C in the SI)
+GRID_A = (0, 1, 2, 4, 8, 16, 32)          # panel a: empty pages and powers of two up to 32, the largest page in the data
 SHADE = (0.30, 0.55, 0.78, 1.0)            # the shade of each starting page, from the fewest notes up
 
 
@@ -123,33 +125,39 @@ def main():
     D = rows()
     base = [r for r in map(json.loads, open(ROOT / 'data' / 'answers' / 'check_probe_allwrong_n0_gpt-oss-20b.jsonl')) if r['country'] in C4]
     extra = [r for r in map(json.loads, open(ROOT / 'data' / 'answers' / 'panel_a_gpt-oss-20b.jsonl')) if not r.get('error')]
-    lab = {0: base, **{n: D['record'][n] for n in NS}, **{n: [r for r in extra if r['n'] == n] for n in (2, 3, 11)}}
+    lab = {0: base, 1: D['record'][1], 32: D['record'][32], **{n: [r for r in extra if r['n'] == n] for n in (2, 4, 8, 16)}}
     ns = sorted(lab)
-    xl = (np.array(ns) + 1) * 1.04
-    eb(ax, xl, [[r['checked'] for r in lab[n]] for n in ns], None, fmt='o-', color=OSS, ms=2.8, lw=1.0, elinewidth=0.7, zorder=4)
-    sol = [r for r in map(json.loads, open(ROOT / 'data' / 'answers' / 'panel_a_gpt-6.1-sol.jsonl')) if not r.get('error')]
+    assert tuple(ns) == GRID_A, ns
+    # a symmetric-log axis (linear from 0 to 1, base-2 logarithmic above): the points sit at their true numbers of
+    # notes, 0 included; the three series are drawn a few points apart, by offsets in display units
+    shift = lambda pt: ax.transData + ScaledTranslation(pt / 72, 0, fig.dpi_scale_trans)
+    eb(ax, ns, [[r['checked'] for r in lab[n]] for n in ns], None, fmt='o-', color=OSS, ms=2.8, lw=1.0, elinewidth=0.7,
+       zorder=4, transform=shift(0.0))
+    sol = [r for r in map(json.loads, open(ROOT / 'data' / 'answers' / 'panel_a_gpt-6.1-sol.jsonl'))
+           if not r.get('error') and r['n'] in GRID_A]
     sns = sorted({r['n'] for r in sol})
-    xs_ = (np.array(sns) + 1) * 1.10
-    eb(ax, xs_, [[r['checked'] for r in sol if r['n'] == n] for n in sns], None, fmt='D-', color=SOL, ms=2.6, lw=1.0,
-       elinewidth=0.7, zorder=4)
+    assert tuple(sns) == GRID_A, sns
+    eb(ax, sns, [[r['checked'] for r in sol if r['n'] == n] for n in sns], None, fmt='D-', color=SOL, ms=2.6, lw=1.0,
+       elinewidth=0.7, zorder=4, transform=shift(2.2))
     bins = [(0, 1), (1, 2), (2, 5), (5, 40)]
     sel = [[x for x in R if x['h'] >= 0 and x['agree'] in ('none', 'wrong') and lo <= x['n'] < hi] for lo, hi in bins]
-    xb = (np.array([np.mean([x['n'] for x in g]) for g in sel]) + 1) / 1.04
-    eb(ax, xb, [[x['src'] for x in g] for g in sel], None, fmt='o-', color=INK, ms=3.6, lw=1.2, zorder=5)
-    for lab_, k in (('source', 'src'), ('right', 'right')):
-        print(f'(a) record {lab_:6} ' + ' '.join(f'{lo}-{hi - 1}:{np.mean([x[k] for x in g]):.2f}(n={len(g)}, mean {np.mean([x["n"] for x in g]):.1f})'
-                                                for (lo, hi), g in zip(bins, sel)))
-    for lab_, k in (('checked', 'checked'), ('right', 'is_right')):
-        print(f'(a) lab {lab_:7} ' + ' '.join(f'{n}:{np.mean([r[k] for r in lab[n]]):.2f}' for n in ns))
-    ax.set_xscale('log')
-    ax.set_xticks([1, 2, 3, 4, 8, 12, 20, 33])
-    ax.set_xticklabels(['0', '1', '2', '3', '7', '11', '19', '32'])
-    ax.xaxis.set_minor_formatter(plt.NullFormatter())
+    xb = np.array([np.mean([x['n'] for x in g]) for g in sel])
+    eb(ax, xb, [[x['src'] for x in g] for g in sel], None, fmt='o-', color=INK, ms=3.6, lw=1.2, zorder=5,
+       transform=shift(-2.2))
+    for lab_, k in (('source', 'src'), ('correct', 'right')):
+        print(f'(a) data {lab_:7} ' + ' '.join(f'{lo}-{hi - 1}:{np.mean([x[k] for x in g]):.2f}(n={len(g)}, mean {np.mean([x["n"] for x in g]):.1f})'
+                                              for (lo, hi), g in zip(bins, sel)))
+    for name_, L in (('gpt-oss-20b', lab), ('GPT-6.1 Sol', {n: [r for r in sol if r['n'] == n] for n in sns})):
+        for lab_, k in (('checked', 'checked'), ('correct', 'is_right')):
+            print(f'(a) {name_:12} {lab_:7} ' + ' '.join(f'{n}:{np.mean([r[k] for r in L[n]]):.2f}' for n in sorted(L)))
+    ax.set_xscale('symlog', base=2, linthresh=1, linscale=1)
+    ax.set_xticks(GRID_A)
+    ax.set_xticklabels([str(n) for n in GRID_A])
     ax.xaxis.set_minor_locator(plt.NullLocator())
-    ax.set(xlim=(0.85, 40), ylim=(0, 1.04), xlabel='notes agreeing on the wrong value', ylabel='P(checks the source)')
+    ax.set(xlim=(-0.25, 40), ylim=(0, 1.04), xlabel='notes agreeing on the wrong value', ylabel='P(checks the source)')
     h = [ax.plot([], [], 'o-', color=INK, ms=3.6)[0], ax.plot([], [], 'o-', color=OSS, ms=2.8)[0],
          ax.plot([], [], 'D-', color=SOL, ms=2.6)[0]]
-    ax.legend(h, ['record', 'gpt-oss-20b', 'GPT-6.1 Sol'], frameon=False, fontsize=5.4,
+    ax.legend(h, ['data', 'gpt-oss-20b', 'GPT-6.1 Sol'], frameon=False, fontsize=5.4,
               loc='lower left', handlelength=1.8)
 
     # (b) laboratory: disagreement triggers checking, on pages of the record's notes
@@ -164,10 +172,10 @@ def main():
         eb(ax, np.array(fr) + 0.018, [[r['is_right'] for r in P if round(r['frac_right'], 1) == f] for f in fr], None,
            fmt=mk + ':', color=col, ms=2.8, lw=1.0, elinewidth=0.7, mfc='white', mew=0.9, zorder=3)
         print(f'(b) {label:12} checked ' + ' '.join(f'{f}:{np.mean([r["checked"] for r in P if round(r["frac_right"], 1) == f]):.2f}' for f in fr))
-    ax.set(xlim=(-0.04, 1.04), ylim=(0, 1.04), xlabel='fraction of right notes on the page', ylabel='probability')
+    ax.set(xlim=(-0.04, 1.04), ylim=(0, 1.04), xlabel='fraction of correct notes on the page', ylabel='probability')
     h = [ax.plot([], [], 'o', color=OSS, ms=2.8)[0], ax.plot([], [], 'D', color=SOL, ms=2.6)[0],
          ax.plot([], [], '-', color=GREY, lw=1.1)[0], ax.plot([], [], ':', color=GREY, lw=1.1)[0]]
-    ax.legend(h, ['gpt-oss-20b', 'GPT-6.1 Sol', 'checks the source', 'answers right'], frameon=False, fontsize=5.2,
+    ax.legend(h, ['gpt-oss-20b', 'GPT-6.1 Sol', 'checks the source', 'answers correctly'], frameon=False, fontsize=5.2,
               loc='lower center', handlelength=1.6)
 
     # (c) the collective: chains of 30 agents that start from 1, 3, 7 or 32 of the record's wrong notes; P(answers

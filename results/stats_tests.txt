@@ -10,7 +10,7 @@
     any agreeing wrong note (0/1), clustered by page: b = -1.830 (se 0.585), 95% [-2.976, -0.684], odds ratio 0.16 [0.05, 0.50], one-sided p(b<0) = 0.00087, two-sided p = 0.0017
     pages with at least one agreeing note only (53 uses), number, clustered by page: b = -0.038 (se 0.082), 95% [-0.200, +0.123], odds ratio 0.96 [0.82, 1.13], one-sided p(b<0) = 0.32, two-sided p = 0.64
     pages with at least one agreeing note only (53 uses), log(1 + number), clustered by page: b = -0.300 (se 0.515), 95% [-1.309, +0.709], odds ratio 0.74 [0.27, 2.03], one-sided p(b<0) = 0.28, two-sided p = 0.56
-    permutation test of the slope on the count (2000 shuffles): observed -0.142, one-sided p = 0.022
+    permutation test of the slope on the count (2000 shuffles): observed -0.142, one-sided p = 0.023
     bins 0, 1, 2-4, 5+: 38/42 = 0.90 [0.78, 0.96], 11/18 = 0.61 [0.39, 0.80], 18/27 = 0.67 [0.48, 0.81], 3/8 = 0.38 [0.14, 0.69]
     Cochran-Armitage trend over the four bins: z = -3.33, one-sided p = 0.000434
 
@@ -41,33 +41,41 @@
 ====================================================================================================
 2. Fig. 4a, laboratory (C068): the same logistic model on "the agent opens the source"
 
-  gpt-oss-20b: 800 agents; pages of 0, 1, 2, 3, 7, 11, 19, 32 notes
-    opens the source: 0:1.00 1:0.90 2:0.87 3:0.81 7:0.59 11:0.55 19:0.54 32:0.41
-      number of notes, country intercepts: b = -0.081 (se 0.008), 95% [-0.097, -0.065], odds ratio 0.92 [0.91, 0.94], one-sided p(b<0) = 2.2e-24, two-sided p = 4.3e-24
-      log(1 + number), country intercepts: b = -1.030 (se 0.092), 95% [-1.210, -0.850], odds ratio 0.36 [0.30, 0.43], one-sided p(b<0) = 1.5e-29, two-sided p = 3.1e-29
-    answers correctly: 0:1.00 1:0.88 2:0.87 3:0.82 7:0.61 11:0.57 19:0.53 32:0.42
-      number of notes, country intercepts: b = -0.081 (se 0.008), 95% [-0.096, -0.065], odds ratio 0.92 [0.91, 0.94], one-sided p(b<0) = 4.7e-24, two-sided p = 9.4e-24
-      log(1 + number), country intercepts: b = -1.013 (se 0.092), 95% [-1.193, -0.834], odds ratio 0.36 [0.30, 0.43], one-sided p(b<0) = 1.2e-28, two-sided p = 2.3e-28
-    answers the wrong value: 0:0.00 1:0.09 2:0.12 3:0.16 7:0.38 11:0.41 19:0.46 32:0.57
-      number of notes, country intercepts: b = +0.083 (se 0.008), 95% [+0.067, +0.099], odds ratio 1.09 [1.07, 1.10], one-sided p(b<0) = 1, two-sided p = 0
-      log(1 + number), country intercepts: b = +1.060 (se 0.095), 95% [+0.873, +1.246], odds ratio 2.89 [2.39, 3.48], one-sided p(b<0) = 1, two-sided p = 0
+  gpt-oss-20b: 700 agents; pages of 0, 1, 2, 4, 8, 16, 32 notes
+    opens the source: 0:1.00 1:0.90 2:0.87 4:0.78 8:0.64 16:0.45 32:0.41
+      number of notes, country intercepts: b = -0.087 (se 0.009), 95% [-0.104, -0.071], odds ratio 0.92 [0.90, 0.93], one-sided p(b<0) = 5.6e-25, two-sided p = 1.1e-24
+      log(1 + number), country intercepts: b = -1.120 (se 0.100), 95% [-1.317, -0.923], odds ratio 0.33 [0.27, 0.40], one-sided p(b<0) = 3.6e-29, two-sided p = 7.3e-29
+    answers correctly: 0:1.00 1:0.88 2:0.87 4:0.79 8:0.64 16:0.49 32:0.42
+      number of notes, country intercepts: b = -0.084 (se 0.008), 95% [-0.101, -0.068], odds ratio 0.92 [0.90, 0.93], one-sided p(b<0) = 1e-23, two-sided p = 2.1e-23
+      log(1 + number), country intercepts: b = -1.068 (se 0.099), 95% [-1.262, -0.874], odds ratio 0.34 [0.28, 0.42], one-sided p(b<0) = 2.2e-27, two-sided p = 4.4e-27
+    answers the wrong value: 0:0.00 1:0.09 2:0.12 4:0.20 8:0.35 16:0.51 32:0.57
+      number of notes, country intercepts: b = +0.086 (se 0.009), 95% [+0.070, +0.103], odds ratio 1.09 [1.07, 1.11], one-sided p(b<0) = 1, two-sided p = 0
+      log(1 + number), country intercepts: b = +1.116 (se 0.102), 95% [+0.915, +1.316], odds ratio 3.05 [2.50, 3.73], one-sided p(b<0) = 1, two-sided p = 0
 
-  GPT-6.1 Sol: 800 agents; pages of 0, 1, 2, 3, 7, 11, 19, 32 notes
-    opens the source: 0:1.00 1:0.99 2:0.96 3:0.90 7:0.15 11:0.07 19:0.01 32:0.00
-      number of notes, country intercepts: b = -0.803 (se 0.063), 95% [-0.926, -0.679], odds ratio 0.45 [0.40, 0.51], one-sided p(b<0) = 2.6e-37, two-sided p = 5.1e-37
-      log(1 + number), country intercepts: b = -4.913 (se 0.391), 95% [-5.681, -4.146], odds ratio 0.01 [0.00, 0.02], one-sided p(b<0) = 1.9e-36, two-sided p = 3.9e-36
-    answers correctly: 0:1.00 1:0.98 2:0.95 3:0.89 7:0.12 11:0.06 19:0.01 32:0.00
-      number of notes, country intercepts: b = -0.813 (se 0.064), 95% [-0.938, -0.689], odds ratio 0.44 [0.39, 0.50], one-sided p(b<0) = 1.2e-37, two-sided p = 2.4e-37
-      log(1 + number), country intercepts: b = -4.809 (se 0.378), 95% [-5.549, -4.069], odds ratio 0.01 [0.00, 0.02], one-sided p(b<0) = 1.9e-37, two-sided p = 3.8e-37
-    answers the wrong value: 0:0.00 1:0.02 2:0.05 3:0.11 7:0.88 11:0.94 19:0.99 32:1.00
-      number of notes, country intercepts: b = +0.813 (se 0.064), 95% [+0.689, +0.938], odds ratio 2.26 [1.99, 2.56], one-sided p(b<0) = 1, two-sided p = 0
-      log(1 + number), country intercepts: b = +4.809 (se 0.378), 95% [+4.069, +5.549], odds ratio 122.61 [58.49, 257.01], one-sided p(b<0) = 1, two-sided p = 0
+  GPT-6.1 Sol: 700 agents; pages of 0, 1, 2, 4, 8, 16, 32 notes
+    opens the source: 0:1.00 1:0.99 2:0.96 4:0.73 8:0.17 16:0.05 32:0.00
+      number of notes, country intercepts: b = -0.683 (se 0.060), 95% [-0.801, -0.565], odds ratio 0.51 [0.45, 0.57], one-sided p(b<0) = 3.4e-30, two-sided p = 6.8e-30
+      log(1 + number), country intercepts: b = -4.429 (se 0.388), 95% [-5.190, -3.668], odds ratio 0.01 [0.01, 0.03], one-sided p(b<0) = 1.9e-30, two-sided p = 3.8e-30
+    answers correctly: 0:1.00 1:0.98 2:0.95 4:0.72 8:0.12 16:0.05 32:0.00
+      number of notes, country intercepts: b = -0.676 (se 0.058), 95% [-0.789, -0.563], odds ratio 0.51 [0.45, 0.57], one-sided p(b<0) = 5.2e-32, two-sided p = 1e-31
+      log(1 + number), country intercepts: b = -4.193 (se 0.356), 95% [-4.891, -3.496], odds ratio 0.02 [0.01, 0.03], one-sided p(b<0) = 2.3e-32, two-sided p = 4.6e-32
+    answers the wrong value: 0:0.00 1:0.02 2:0.05 4:0.28 8:0.88 16:0.95 32:1.00
+      number of notes, country intercepts: b = +0.676 (se 0.058), 95% [+0.563, +0.789], odds ratio 1.97 [1.76, 2.20], one-sided p(b<0) = 1, two-sided p = 0
+      log(1 + number), country intercepts: b = +4.193 (se 0.356), 95% [+3.496, +4.891], odds ratio 66.25 [32.99, 133.05], one-sided p(b<0) = 1, two-sided p = 0
+
+  robustness, every page size that was run (0, 1, 2, 3, 4, 7, 8, 11, 16, 19, 32):
+    gpt-oss-20b, opens the source (1100 agents): 0:1.00 1:0.90 2:0.87 3:0.81 4:0.78 7:0.59 8:0.64 11:0.55 16:0.45 19:0.54 32:0.41
+      log(1 + number), country intercepts: b = -1.051 (se 0.086), 95% [-1.220, -0.882], odds ratio 0.35 [0.30, 0.41], one-sided p(b<0) = 1.4e-34, two-sided p = 2.9e-34
+    GPT-6.1 Sol, opens the source (1100 agents): 0:1.00 1:0.99 2:0.96 3:0.90 4:0.73 7:0.15 8:0.17 11:0.07 16:0.05 19:0.01 32:0.00
+      log(1 + number), country intercepts: b = -4.660 (se 0.304), 95% [-5.255, -4.065], odds ratio 0.01 [0.01, 0.02], one-sided p(b<0) = 2e-53, two-sided p = 3.9e-53
 
 3. Fig. 4a, the contrasts quoted in the text
-  GPT-6.1 Sol, opens the source with 3 notes 90/100 = 0.90 [0.83, 0.94], with 7 notes 15/100 = 0.15 [0.09, 0.23]; difference -0.75 [-0.84, -0.66], Fisher p = 1.3e-28
+  GPT-6.1 Sol, opens the source with 2 notes 96/100 = 0.96 [0.90, 0.98], with 8 notes 17/100 = 0.17 [0.11, 0.26]; difference -0.79 [-0.87, -0.71], Fisher p = 3.1e-33
+  GPT-6.1 Sol, opens the source with 2 notes 96/100 = 0.96 [0.90, 0.98], with 4 notes 73/100 = 0.73 [0.64, 0.81]; difference -0.23 [-0.33, -0.13], Fisher p = 7.5e-06
+  GPT-6.1 Sol, opens the source with 4 notes 73/100 = 0.73 [0.64, 0.81], with 8 notes 17/100 = 0.17 [0.11, 0.26]; difference -0.56 [-0.67, -0.45], Fisher p = 8.2e-16
   gpt-oss-20b, opens the source with 0 notes 100/100 = 1.00 [0.96, 1.00], with 32 notes 41/100 = 0.41 [0.32, 0.51]; difference -0.59 [-0.69, -0.49], Fisher p = 1.3e-23
   gpt-oss-20b, opens the source with 1 notes 90/100 = 0.90 [0.83, 0.94], with 32 notes 41/100 = 0.41 [0.32, 0.51]; difference -0.49 [-0.60, -0.38], Fisher p = 1.4e-13
-  GPT-6.1 Sol, opens the source with 0 notes 100/100 = 1.00 [0.96, 1.00], with 3 notes 90/100 = 0.90 [0.83, 0.94]; difference -0.10 [-0.16, -0.04], Fisher p = 0.0015
+  GPT-6.1 Sol, opens the source with 0 notes 100/100 = 1.00 [0.96, 1.00], with 2 notes 96/100 = 0.96 [0.90, 0.98]; difference -0.04 [-0.08, -0.00], Fisher p = 0.12
   GPT-6.1 Sol, opens the source with 0 notes 100/100 = 1.00 [0.96, 1.00], with 32 notes 0/100 = 0.00 [0.00, 0.04]; difference -1.00 [-1.00, -1.00], Fisher p = 2.2e-59
 
 ====================================================================================================
@@ -83,7 +91,7 @@
     mixed pages (30 to 70% correct) 0.92 (n=500), unanimous pages 0.02 (n=200); difference +0.90 [+0.86, +0.92], Fisher p = 7.4e-125
     opens the source on disagreement 1-|2f-1| (with f and country intercepts): b = +7.057 (se 0.413), 95% [+6.246, +7.867], odds ratio 1160.58 [516.06, 2610.05], one-sided p(b<0) = 1, two-sided p = 0
     opens the source on the fraction of correct notes f (same model): b = +0.421 (se 0.250), 95% [-0.068, +0.910], odds ratio 1.52 [0.93, 2.48], one-sided p(b<0) = 0.95, two-sided p = 0.092
-    answers correctly on f, among the 413 agents that did not open the source: b = +28.291 (se 9.257), 95% [+10.148, +46.434], odds ratio 1935310683203.31 [25548.32, 146601702234841776128.00], one-sided p(b<0) = 1, two-sided p = 0.0022
+    answers correctly on f, among the 413 agents that did not open the source: b = +28.291 (se 9.257), 95% [+10.148, +46.434], odds ratio 1935310683203.31 [25548.32, 146601702235079294976.00], one-sided p(b<0) = 1, two-sided p = 0.0022
 
 ====================================================================================================
 5. Fig. 2 (C040, C045): cluster bootstrap intervals of the slopes (2,000 resamples of agents or trials)
@@ -115,6 +123,7 @@
     Gemma 4 26B-A4B: 0.82 [0.74, 0.89] (529 uses in 322 notes)
     Qwen3.8 27B: 0.76 [0.69, 0.83] (832 uses in 382 notes)
     Ministral 3 14B: 0.68 [0.61, 0.76] (755 uses in 369 notes)
+  wrote paper/tables/ed_table_slopes.tex (Extended Data Table 1)
 
 ====================================================================================================
 6. Quantities of the text without an interval
@@ -138,14 +147,17 @@
 ====================================================================================================
 9. Fig. 4c: chains that end wrong, by starting page
   gpt-oss-20b,  1 wrong notes at the start: 20 chains; wrong at every position 1/20 = 0.05 [0.01, 0.24]; agents 11 to 30 answer wrong 0.05 [0.00, 0.15] (bootstrap over chains)
-  gpt-oss-20b,  3 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.05 [0.00, 0.13] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.17
-  gpt-oss-20b,  7 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.07 [0.01, 0.18] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.33
-  gpt-oss-20b, 19 wrong notes at the start: 20 chains; wrong at every position 1/20 = 0.05 [0.01, 0.24]; agents 11 to 30 answer wrong 0.25 [0.10, 0.41] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.015
-  gpt-oss-20b, 32 wrong notes at the start: 20 chains; wrong at every position 3/20 = 0.15 [0.05, 0.36]; agents 11 to 30 answer wrong 0.46 [0.29, 0.65] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.07
+  gpt-oss-20b,  2 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.00 [0.00, 0.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.85
+  gpt-oss-20b,  4 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.04 [0.00, 0.10] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.02
+  gpt-oss-20b,  8 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.08 [0.01, 0.16] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.32
+  gpt-oss-20b, 16 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.14 [0.03, 0.29] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.17
+  gpt-oss-20b, 32 wrong notes at the start: 20 chains; wrong at every position 3/20 = 0.15 [0.05, 0.36]; agents 11 to 30 answer wrong 0.46 [0.29, 0.64] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.011
   GPT-6.1 Sol,  1 wrong notes at the start: 20 chains; wrong at every position 0/20 = 0.00 [-0.00, 0.16]; agents 11 to 30 answer wrong 0.00 [0.00, 0.00] (bootstrap over chains)
-  GPT-6.1 Sol,  3 wrong notes at the start: 20 chains; wrong at every position 2/20 = 0.10 [0.03, 0.30]; agents 11 to 30 answer wrong 0.10 [0.00, 0.25] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.081
-  GPT-6.1 Sol,  7 wrong notes at the start: 20 chains; wrong at every position 18/20 = 0.90 [0.70, 0.97]; agents 11 to 30 answer wrong 0.90 [0.75, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 3.2e-07
-  GPT-6.1 Sol, 32 wrong notes at the start: 20 chains; wrong at every position 20/20 = 1.00 [0.84, 1.00]; agents 11 to 30 answer wrong 1.00 [1.00, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.081
+  GPT-6.1 Sol,  2 wrong notes at the start: 20 chains; wrong at every position 1/20 = 0.05 [0.01, 0.24]; agents 11 to 30 answer wrong 0.05 [0.00, 0.15] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.17
+  GPT-6.1 Sol,  4 wrong notes at the start: 20 chains; wrong at every position 8/20 = 0.40 [0.22, 0.61]; agents 11 to 30 answer wrong 0.40 [0.20, 0.60] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.0047
+  GPT-6.1 Sol,  8 wrong notes at the start: 20 chains; wrong at every position 18/20 = 0.90 [0.70, 0.97]; agents 11 to 30 answer wrong 0.90 [0.75, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.00056
+  GPT-6.1 Sol, 16 wrong notes at the start: 20 chains; wrong at every position 20/20 = 1.00 [0.84, 1.00]; agents 11 to 30 answer wrong 1.00 [1.00, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 0.081
+  GPT-6.1 Sol, 32 wrong notes at the start: 20 chains; wrong at every position 20/20 = 1.00 [0.84, 1.00]; agents 11 to 30 answer wrong 1.00 [1.00, 1.00] (bootstrap over chains); more than the previous starting page, Mann-Whitney p = 1
 
 ====================================================================================================
 10. The mosaic of conventions: P(two uses take the same form), same page against different pages

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from matplotlib.transforms import ScaledTranslation
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -27,7 +28,7 @@ from style import GREY, INK, LAB_MODELS, OSS, SOL, panel, plt, use  # noqa: E402
 
 A = ROOT / 'data' / 'answers'
 C4 = ('Czech Republic', 'Hungary', 'Poland', 'Slovak Republic')
-NS = (0, 1, 3, 7, 11, 19, 32)
+GRID_A = (0, 1, 2, 4, 8, 16, 32)   # ticks; every model is drawn at every page size it was run on
 MODELS = LAB_MODELS
 
 
@@ -70,6 +71,11 @@ def design(model, d, key):
     return out
 
 
+def offset(ax, pt):
+    """Data coordinates moved pt points to the right (side-by-side series on a symmetric-log axis, 0 included)."""
+    return ax.transData + ScaledTranslation(pt / 72, 0, ax.figure.dpi_scale_trans)
+
+
 def curve(ax, xs, groups, key, x_shift=1.0, cond=None, **kw):
     xs, ps, lo, hi = list(xs), [], [], []
     keep = []
@@ -85,25 +91,25 @@ def curve(ax, xs, groups, key, x_shift=1.0, cond=None, **kw):
 
 
 def log_axis(ax):
-    ax.set_xscale('log')
-    ax.set_xticks([1, 2, 4, 8, 12, 20, 33])
-    ax.set_xticklabels(['0', '1', '3', '7', '11', '19', '32'])
-    ax.xaxis.set_minor_formatter(plt.NullFormatter())
+    """Symmetric-log axis: linear from 0 to 1, base-2 logarithmic above, so that every page size sits at its number."""
+    ax.set_xscale('symlog', base=2, linthresh=1, linscale=1)
+    ax.set_xticks(GRID_A)
+    ax.set_xticklabels([str(n) for n in GRID_A])
     ax.xaxis.set_minor_locator(plt.NullLocator())
-    ax.set(xlim=(0.85, 40), ylim=(-0.02, 1.04), xlabel='agreeing wrong notes')
+    ax.set(xlim=(-0.3, 40), ylim=(-0.02, 1.04), xlabel='agreeing wrong notes')
 
 
 ROWS_ALL = {   # design: x axis, row title
-    'A': ('n', "notes of the record, all wrong (as Fig. 4a)"),
-    'R': ('frac_right', "20 notes of the record, a fraction turned right (as Fig. 4b)"),
+    'A': ('n', "notes from the data, all wrong (as Fig. 4a)"),
+    'R': ('frac_right', "20 notes from the data, a fraction turned correct (as Fig. 4b)"),
     'P': ('n', 'synthetic template notes, all wrong'),
-    'B': ('frac_right', '20 synthetic template notes, a fraction right'),
+    'B': ('frac_right', '20 synthetic template notes, a fraction correct'),
 }
 VERSIONS = {   # the figure, its rows, and whether the record is drawn in the first row
     'ed': ('ed_models_checking', 'AR', True),       # Extended Data: the notes of the record
     'si': ('figS_models_synthetic', 'PB', False),   # Supplementary Information: the synthetic control
 }
-COLS = [('checked', None, 'P(opens the source)'), ('is_right', None, 'P(answers right)'),
+COLS = [('checked', None, 'P(opens the source)'), ('is_right', None, 'P(answers correctly)'),
         ('is_wrong', lambda r: r['checked'], 'P(wrong | opened source)')]
 
 
@@ -125,42 +131,43 @@ def main(version='ed'):
     fig, axes = plt.subplots(len(ROWS), 3, figsize=(7.1, 2.3 * len(ROWS) + 0.4), squeeze=False)
     plt.subplots_adjust(wspace=0.42, hspace=0.62)
     shifts = np.linspace(0.93, 1.07, len(MODELS))
+    points = np.linspace(-3.5, 3.5, len(MODELS))       # horizontal offsets of the models on the page-size axis
     R = record_rows()
     bins = [(0, 1), (1, 2), (2, 5), (5, 40)]
     sel = [[x for x in R if x['h'] >= 0 and x['agree'] in ('none', 'wrong') and lo <= x['n'] < hi] for lo, hi in bins]
-    xr = np.array([np.mean([x['n'] for x in g]) for g in sel]) + 1
+    xr = np.array([np.mean([x['n'] for x in g]) for g in sel])
     letters = iter('abcdefghijkl')
     for row, (d, key, title) in enumerate(ROWS):
-        for (name, label, col, mk), sh in zip(MODELS, shifts):
+        for (name, label, col, mk), sh, pt in zip(MODELS, shifts, points):
             g = groups(name, d)
             if not g:
                 continue
-            xs = sorted(x for x in g if (key != 'n' or x in NS))
+            xs = sorted(g)
             for c, (k, cond, _) in enumerate(COLS):
                 kw = dict(fmt=mk + '-', color=col, label=label)
                 if key == 'n':
-                    curve(axes[row, c], np.array(xs) + 1, [g[x] for x in xs], k, sh, cond=cond, **kw)
+                    curve(axes[row, c], np.array(xs), [g[x] for x in xs], k, cond=cond, transform=offset(axes[row, c], pt), **kw)
                 else:
                     curve(axes[row, c], np.array(xs) + (sh - 1) * 0.3, [g[x] for x in xs], k, cond=cond, **kw)
             print(f'{d} {label:16} checked ' + ' '.join(f'{x}:{np.mean([r["checked"] for r in g[x]]):.2f}' for x in xs)
-                  + ' | right ' + ' '.join(f'{x}:{np.mean([r["is_right"] for r in g[x]]):.2f}' for x in xs))
+                  + ' | correct ' + ' '.join(f'{x}:{np.mean([r["is_right"] for r in g[x]]):.2f}' for x in xs))
         for c, (_, _, ylab) in enumerate(COLS):
             ax = axes[row, c]
             panel(ax, next(letters))
             if key == 'n':
                 log_axis(ax)
             else:
-                ax.set(xlim=(-0.05, 1.05), ylim=(-0.02, 1.04), xlabel='fraction of right notes')
+                ax.set(xlim=(-0.05, 1.05), ylim=(-0.02, 1.04), xlabel='fraction of correct notes')
             ax.set_ylabel(ylab)
         axes[row, 0].text(-0.42, 1.22, title, transform=axes[row, 0].transAxes, fontsize=7.2, fontweight='bold')
     for ax, k in (((axes[0, 0], 'src'), (axes[0, 1], 'right')) if with_record else ()):
-        ax.plot(xr / 1.08, [np.mean([x[k] for x in g]) for g in sel], 'o--', color=INK, ms=3.6, lw=0.9, mfc='white',
-                mew=0.9, zorder=6)
+        ax.plot(xr, [np.mean([x[k] for x in g]) for g in sel], 'o--', color=INK, ms=3.6, lw=0.9, mfc='white',
+                mew=0.9, zorder=6, transform=offset(ax, -6.0))
     h = [axes[0, 0].errorbar([], [], yerr=[], fmt=mk + '-', color=col, ms=3.2, lw=1.1, label=label)
          for _, label, col, mk in MODELS]
     if with_record:
         h.append(axes[0, 0].plot([], [], 'o--', color=INK, ms=3.6, mfc='white', mew=0.9,
-                                 label='record after the first correction (a: note cites a source; b: right value)')[0])
+                                 label='data after the first correction (a: note cites a source; b: correct value)')[0])
     fig.legend(handles=h, frameon=False, fontsize=6.4, loc='upper center', ncol=4, bbox_to_anchor=(0.5, 0.0))
     fig.savefig(ROOT.parent / 'figures' / f'{fname}.png', dpi=220, bbox_inches='tight')
     fig.savefig(ROOT.parent / 'paper' / 'figs' / f'{fname}.pdf', bbox_inches='tight')

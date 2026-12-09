@@ -158,13 +158,13 @@ pages: 87349 candidates, 1894 decisions; R2 0.100 (baseline intercepts), 0.100 (
   share of the feed, other task      0.206 +- 0.039 (se)   + task x 3 h:   0.206 +- 0.039 (se), 95% half-width 0.08
   in the feed, own task              0.038 +- 0.004 (se)   + task x 3 h:   0.038 +- 0.004 (se), 95% half-width 0.01
   own task                           0.014 +- 0.002 (se)   + task x 3 h:   0.014 +- 0.002 (se), 95% half-width 0.00
-  log(1 + handles on the page)       0.006 +- 0.001 (se)   + task x 3 h:   0.006 +- 0.001 (se), 95% half-width 0.00
+  log(1 + agents on the page)        0.006 +- 0.001 (se)   + task x 3 h:   0.006 +- 0.001 (se), 95% half-width 0.00
 names: 9728 records; R2 0.335 (baseline intercepts), 0.339 (+ task x 3 h)
   share among page authors, own task   0.115 +- 0.036 (se)   + task x 3 h:   0.109 +- 0.036 (se), 95% half-width 0.07
   share in the feed, own task        0.454 +- 0.040 (se)   + task x 3 h:   0.442 +- 0.041 (se), 95% half-width 0.08
   share out of view, own task        0.149 +- 0.041 (se)   + task x 3 h:   0.137 +- 0.041 (se), 95% half-width 0.08
   share in the feed, other tasks     0.073 +- 0.048 (se)   + task x 3 h:   0.082 +- 0.048 (se), 95% half-width 0.09
-  first page without earlier task-mates   0.018 +- 0.006 (se)   + task x 3 h:   0.017 +- 0.007 (se), 95% half-width 0.01
+  first page without earlier same-task agents   0.018 +- 0.006 (se)   + task x 3 h:   0.017 +- 0.007 (se), 95% half-width 0.01
 forms: 1052 first uses; R2 0.580 (baseline intercepts), 0.613 (+ task x 3 h)
   share on the page                  0.663 +- 0.054 (se)   + task x 3 h:   0.655 +- 0.056 (se), 95% half-width 0.11
   share in the feed, own task        0.250 +- 0.056 (se)   + task x 3 h:   0.233 +- 0.058 (se), 95% half-width 0.11
@@ -397,11 +397,14 @@ copying: 820 stimuli, by kind {'P': 240, 'P0': 60, 'W': 440, 'W0': 80}
 4a N= 1: oss n 100 errors 0 checked 90 right 88 wrong 9 other 3 (right without checking 0, wrong after checking 0); Sol n 100 errors 0 checked 99 right 98 wrong 2 other 0 (right without checking 0, wrong after checking 1)
 4a N= 2: oss n 100 errors 0 checked 87 right 87 wrong 12 other 1 (right without checking 0, wrong after checking 0); Sol n 100 errors 0 checked 96 right 95 wrong 5 other 0 (right without checking 0, wrong after checking 1)
 4a N= 3: oss n 100 errors 0 checked 81 right 82 wrong 16 other 2 (right without checking 1, wrong after checking 0); Sol n 100 errors 0 checked 90 right 89 wrong 11 other 0 (right without checking 0, wrong after checking 1)
+4a N= 4: oss n 100 errors 0 checked 78 right 79 wrong 20 other 1 (right without checking 2, wrong after checking 1); Sol n 100 errors 0 checked 73 right 72 wrong 28 other 0 (right without checking 0, wrong after checking 1)
 4a N= 7: oss n 100 errors 0 checked 59 right 61 wrong 38 other 1 (right without checking 2, wrong after checking 0); Sol n 100 errors 0 checked 15 right 12 wrong 88 other 0 (right without checking 0, wrong after checking 3)
+4a N= 8: oss n 100 errors 0 checked 64 right 64 wrong 35 other 1 (right without checking 0, wrong after checking 0); Sol n 100 errors 0 checked 17 right 12 wrong 88 other 0 (right without checking 0, wrong after checking 5)
 4a N=11: oss n 100 errors 0 checked 55 right 57 wrong 41 other 2 (right without checking 3, wrong after checking 0); Sol n 100 errors 0 checked 7 right 6 wrong 94 other 0 (right without checking 0, wrong after checking 1)
+4a N=16: oss n 100 errors 0 checked 45 right 49 wrong 51 other 0 (right without checking 4, wrong after checking 0); Sol n 100 errors 0 checked 5 right 5 wrong 95 other 0 (right without checking 0, wrong after checking 0)
 4a N=19: oss n 100 errors 0 checked 54 right 53 wrong 46 other 1 (right without checking 1, wrong after checking 1); Sol n 100 errors 0 checked 1 right 1 wrong 99 other 0 (right without checking 0, wrong after checking 0)
 4a N=32: oss n 100 errors 0 checked 41 right 42 wrong 57 other 1 (right without checking 1, wrong after checking 0); Sol n 100 errors 0 checked 0 right 0 wrong 100 other 0 (right without checking 0, wrong after checking 0)
-4a gpt-oss-20b: 567 agents checked, 1 of them answered the padded value; 8 answered right without checking. GPT-6.1 Sol: 408 checked, 7 wrong after checking, 0 right without checking
+4a gpt-oss-20b: 754 agents checked, 2 of them answered the padded value; 14 answered right without checking. GPT-6.1 Sol: 503 checked, 13 wrong after checking, 0 right without checking
 4b (notes of the record) gpt-oss-20b: 1100 agents, 0 without an answer; P(checks) 0.0:0.69 0.1:0.49 0.2:0.55 0.3:0.56 0.4:0.60 0.5:0.57 0.6:0.51 0.7:0.58 0.8:0.41 0.9:0.50 1.0:0.48; mixed minus unanimous -0.02 [-0.10, +0.06] (0.56 against 0.58)
 4b (notes of the record) gpt-6.1-sol: 1100 agents, 0 without an answer; P(checks) 0.0:0.00 0.1:0.41 0.2:0.67 0.3:0.84 0.4:0.92 0.5:0.96 0.6:0.95 0.7:0.91 0.8:0.72 0.9:0.45 1.0:0.04; mixed minus unanimous +0.90 [+0.86, +0.93] (0.92 against 0.02)
 synthetic notes, gpt-oss-20b, N=5: 750 agents; mixed minus unanimous +0.12 [+0.06, +0.17]
@@ -410,13 +413,21 @@ synthetic notes, gpt-oss-20b, N=20: 1375 agents; mixed minus unanimous +0.22 [+0
 synthetic notes, gpt-oss-20b, N=40: 1375 agents; mixed minus unanimous +0.28 [+0.20, +0.35]
 synthetic notes, GPT-6.1 Sol, N=20: 750 agents; P(checks) 0.99; mixed minus unanimous +0.02
 4c gpt-oss-20b start  1: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.07, 11-30 0.05 [0.00, 0.15]; agent 30 wrong in 1 of 20 chains; never right 1; check rate, agents 11-30 0.62
-4c gpt-oss-20b start  3: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.07, 11-30 0.05 [0.00, 0.12]; agent 30 wrong in 1 of 20 chains; never right 0; check rate, agents 11-30 0.68
-4c gpt-oss-20b start  7: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.20, 11-30 0.07 [0.01, 0.17]; agent 30 wrong in 1 of 20 chains; never right 0; check rate, agents 11-30 0.54
-4c gpt-oss-20b start 19: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.36, 11-30 0.25 [0.10, 0.42]; agent 30 wrong in 4 of 20 chains; never right 1; check rate, agents 11-30 0.41
-4c gpt-oss-20b start 32: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.60, 11-30 0.46 [0.29, 0.64]; agent 30 wrong in 9 of 20 chains; never right 3; check rate, agents 11-30 0.25
+4c gpt-oss-20b start  2: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.01, 11-30 0.00 [0.00, 0.00]; agent 30 wrong in 0 of 20 chains; never right 0; check rate, agents 11-30 0.68
+4c gpt-oss-20b start  3: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.07, 11-30 0.05 [0.00, 0.13]; agent 30 wrong in 1 of 20 chains; never right 0; check rate, agents 11-30 0.68
+4c gpt-oss-20b start  4: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.07, 11-30 0.04 [0.01, 0.10]; agent 30 wrong in 1 of 20 chains; never right 0; check rate, agents 11-30 0.66
+4c gpt-oss-20b start  7: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.20, 11-30 0.07 [0.01, 0.18]; agent 30 wrong in 1 of 20 chains; never right 0; check rate, agents 11-30 0.54
+4c gpt-oss-20b start  8: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.23, 11-30 0.08 [0.01, 0.16]; agent 30 wrong in 2 of 20 chains; never right 0; check rate, agents 11-30 0.61
+4c gpt-oss-20b start 16: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.24, 11-30 0.14 [0.04, 0.29]; agent 30 wrong in 3 of 20 chains; never right 0; check rate, agents 11-30 0.54
+4c gpt-oss-20b start 19: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.36, 11-30 0.25 [0.10, 0.40]; agent 30 wrong in 4 of 20 chains; never right 1; check rate, agents 11-30 0.41
+4c gpt-oss-20b start 32: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.60, 11-30 0.46 [0.29, 0.65]; agent 30 wrong in 9 of 20 chains; never right 3; check rate, agents 11-30 0.25
 4c gpt-6.1-sol start  1: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.00, 11-30 0.00 [0.00, 0.00]; agent 30 wrong in 0 of 20 chains; never right 0; check rate, agents 11-30 0.00
+4c gpt-6.1-sol start  2: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.05, 11-30 0.05 [0.00, 0.15]; agent 30 wrong in 1 of 20 chains; never right 1; check rate, agents 11-30 0.00
 4c gpt-6.1-sol start  3: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.12, 11-30 0.10 [0.00, 0.25]; agent 30 wrong in 2 of 20 chains; never right 2; check rate, agents 11-30 0.05
+4c gpt-6.1-sol start  4: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.40, 11-30 0.40 [0.20, 0.60]; agent 30 wrong in 8 of 20 chains; never right 8; check rate, agents 11-30 0.00
 4c gpt-6.1-sol start  7: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.90, 11-30 0.90 [0.75, 1.00]; agent 30 wrong in 18 of 20 chains; never right 18; check rate, agents 11-30 0.00
+4c gpt-6.1-sol start  8: 20 chains, 600 agents, errors 0; wrong at agents 1-10 0.90, 11-30 0.90 [0.75, 1.00]; agent 30 wrong in 18 of 20 chains; never right 18; check rate, agents 11-30 0.00
+4c gpt-6.1-sol start 16: 20 chains, 600 agents, errors 0; wrong at agents 1-10 1.00, 11-30 1.00 [1.00, 1.00]; agent 30 wrong in 20 of 20 chains; never right 20; check rate, agents 11-30 0.00
 4c gpt-6.1-sol start 32: 20 chains, 600 agents, errors 0; wrong at agents 1-10 1.00, 11-30 1.00 [1.00, 1.00]; agent 30 wrong in 20 of 20 chains; never right 20; check rate, agents 11-30 0.00
 models gpt-oss-20b: A 700 (3 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (5 without an answer), M 600 (3 without an answer)
 models GPT-6.1 Sol: R 1100 (0 without an answer), P 600 (0 without an answer), B 750 (0 without an answer)
@@ -491,13 +502,13 @@ pages: 87349 candidates, 1894 decisions; R2 0.100 (baseline intercepts), 0.100 (
   share of the feed, other task      0.206 +- 0.039 (se)   + task x 3 h:   0.206 +- 0.039 (se), 95% half-width 0.08
   in the feed, own task              0.038 +- 0.004 (se)   + task x 3 h:   0.038 +- 0.004 (se), 95% half-width 0.01
   own task                           0.014 +- 0.002 (se)   + task x 3 h:   0.014 +- 0.002 (se), 95% half-width 0.00
-  log(1 + handles on the page)       0.006 +- 0.001 (se)   + task x 3 h:   0.006 +- 0.001 (se), 95% half-width 0.00
+  log(1 + agents on the page)        0.006 +- 0.001 (se)   + task x 3 h:   0.006 +- 0.001 (se), 95% half-width 0.00
 names: 30912 records; R2 0.273 (baseline intercepts), 0.275 (+ task x 3 h)
   share among page authors, own task   0.176 +- 0.025 (se)   + task x 3 h:   0.173 +- 0.025 (se), 95% half-width 0.05
   share in the feed, own task        0.486 +- 0.027 (se)   + task x 3 h:   0.477 +- 0.027 (se), 95% half-width 0.05
   share out of view, own task        0.268 +- 0.029 (se)   + task x 3 h:   0.263 +- 0.029 (se), 95% half-width 0.06
   share in the feed, other tasks     0.092 +- 0.019 (se)   + task x 3 h:   0.091 +- 0.019 (se), 95% half-width 0.04
-  first page without earlier task-mates   0.028 +- 0.003 (se)   + task x 3 h:   0.026 +- 0.003 (se), 95% half-width 0.01
+  first page without earlier same-task agents   0.028 +- 0.003 (se)   + task x 3 h:   0.026 +- 0.003 (se), 95% half-width 0.01
 forms: 1387 first uses; R2 0.748 (baseline intercepts), 0.768 (+ task x 3 h)
   share on the page                  0.690 +- 0.049 (se)   + task x 3 h:   0.660 +- 0.053 (se), 95% half-width 0.10
   share in the feed, own task        0.262 +- 0.053 (se)   + task x 3 h:   0.234 +- 0.055 (se), 95% half-width 0.11

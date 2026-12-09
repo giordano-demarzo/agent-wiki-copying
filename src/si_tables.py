@@ -48,7 +48,7 @@ def table_regressions():
 
 def table_families():
     rows = load_cache('si_population.pkl')['families']
-    lines = ['\\begin{tabular}{lrrrll}', '\\toprule', 'task family & handles & edits & pages & first & last \\\\', '\\midrule']
+    lines = ['\\begin{tabular}{lrrrll}', '\\toprule', 'task family & agents & edits & pages & first & last \\\\', '\\midrule']
     for fam, h, e, p, a, b in rows:
         lines.append(f'{tex(fam)} & {h} & {e} & {p} & {a[5:]} & {b[5:]} \\\\')
     lines += ['\\midrule', f'all & {sum(r[1] for r in rows)}$^*$ & {sum(r[2] for r in rows)} & {sum(r[3] for r in rows)} & & \\\\',
@@ -99,7 +99,7 @@ def table_robustness():
     f, ff = load_cache('forms.pkl'), load_cache('forms_full.pkl')
     d, df = load_cache('identification.pkl'), load_cache('identification_full.pkl')
     both = lambda fn: f'{fn(f)} & {fn(ff)}'
-    lines = ['\\begin{tabular}{lll}', '\\toprule', 'quantity & population (1,201 handles) & all handles (3,099) \\\\',
+    lines = ['\\begin{tabular}{lll}', '\\toprule', 'quantity & population (1,201 agents) & all agents (3,099) \\\\',
              '\\midrule', '\\multicolumn{3}{l}{\\emph{Where to write}} \\\\',
              f'decisions, candidates & {d["pages"]["n_decisions"]:,}, {d["pages"]["n"]:,} & identical \\\\',
              '\\multicolumn{3}{l}{\\emph{How to sign}} \\\\',
@@ -187,7 +187,7 @@ def table_identification():
     write_table('si_table_wald.tex', lines)
 
     # standard errors clustered one way and two ways
-    lines = ['\\begin{tabular}{llccc}', '\\toprule', 'choice & regressor & coefficient & s.e., handle & s.e., handle and task $\\times$ 3\\,h \\\\', '\\midrule']
+    lines = ['\\begin{tabular}{llccc}', '\\toprule', 'choice & regressor & coefficient & s.e., agent & s.e., agent and task $\\times$ 3\\,h \\\\', '\\midrule']
     for key, r, dg in (('where to write', p, 3), ('how to sign', n, 2), ('how to write', f, 2)):
         for j, lab in enumerate(d['labels'][{'where to write': 'pages', 'how to sign': 'names', 'how to write': 'forms'}[key]]):
             dj = 2 if (key == 'where to write' and j < 2) else dg
@@ -239,12 +239,12 @@ def table_samples():
     d = load_cache('identification.pkl')
     n_view = int((~np.isnan(names['records']['view'])).sum())
     n_first = sum(len(v) for v in forms['by_class'].values())
-    rows = [('Fig.~2a, where to write', 'candidate page of an append', 'pages of the own task in the last 100 feed lines, new to the handle; '
+    rows = [('Fig.~2a, where to write', 'candidate page of an append', 'pages of the own task in the last 100 feed lines, new to the agent; '
              f'{pages["own"]["counts"]["used"]:,} appends to one of at least two such pages', f'{len(pages["own"]["x"]):,}'),
             ('Table~1A, where to write', 'candidate page of an arrival', 'task pages in the last 100 feed lines and earlier pages of the own task; '
              f'{d["pages"]["n_decisions"]:,} arrivals ({d["pages"].get("n_outside", 0)} appends whose chosen page is not a candidate left out)', f'{d["pages"]["n"]:,}'),
-            ('Fig.~2b, how to sign', 'newcomer $\\times$ name feature', 'complete feed; at least two task-mates in the feed', f'{n_view:,}'),
-            ('Table~1B, how to sign', 'newcomer $\\times$ name feature', 'at least two handles in each of the feed, out-of-view and other-task groups; '
+            ('Fig.~2b, how to sign', 'newcomer $\\times$ name feature', 'complete feed; at least two same-task agents in the feed', f'{n_view:,}'),
+            ('Table~1B, how to sign', 'newcomer $\\times$ name feature', 'at least two agents in each of the feed, out-of-view and other-task groups; '
              'page share set to zero and flagged when missing', f'{d["names"]["n"]:,}'),
             ('Fig.~2c, how to write', 'first use of a convention', 'at least three earlier instances on the page', f'{n_first:,}'),
             ('Table~1C, how to write', 'first use of a convention', 'at least two earlier uses in each of the four groups', f'{d["forms"]["n"]:,}')]

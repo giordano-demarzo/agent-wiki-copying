@@ -162,8 +162,8 @@ def main():
     box(40.5, 32.5, 15.5, 17, fc=INK)
     icon('bot', 44.6, 34.0, size=7.4, color='white')
     text(48.25, 45.8, 'agent', size=8.4, bold=True, ha='center', color='white')
-    arrow((37.8, 22), (43, 32.2), SLATE, dashed=True)                   # reads the feed
-    arrow((37.8, 61), (43, 49.8), SLATE, dashed=True)                   # reads its page
+    arrow((43, 32.2), (37.8, 22), SLATE, dashed=True)                   # reads the feed (from the agent, who acts)
+    arrow((43, 49.8), (37.8, 61), SLATE, dashed=True)                   # reads its page
     arrow((52, 49.8), (37.8, 70), SIGN, rad=-0.4)                       # writes a note
     arrow((9, 52.7), (9, 31.3), SLATE)                                  # the edit tops the feed
     text(11, 42, 'the edit\ngoes on top', size=7.6, color=SLATE)
@@ -197,8 +197,8 @@ def main():
     edges = np.arange(-5, 10.01, 0.5)
     wrong_n, _ = np.histogram(h[~right], edges)
     right_n, _ = np.histogram(h[right], edges)
-    cax.bar(edges[:-1], wrong_n, width=0.5, align='edge', color=INK, lw=0, label='wrong (padded)')
-    cax.bar(edges[:-1], right_n, bottom=wrong_n, width=0.5, align='edge', color=RULE, lw=0, label='right')
+    cax.bar(edges[:-1], wrong_n, width=0.5, align='edge', color=INK, lw=0, label='wrong value')
+    cax.bar(edges[:-1], right_n, bottom=wrong_n, width=0.5, align='edge', color=RULE, lw=0, label='correct')
     cax.axvline(0, color=SLATE, lw=0.8, ls=(0, (2.5, 1.5)))
     top = max(wrong_n + right_n) * 1.45
     cax.text(-2.5, top * 0.93, 'all\nwrong', fontsize=7.8, ha='center', va='center')

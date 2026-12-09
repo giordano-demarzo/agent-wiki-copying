@@ -5,8 +5,9 @@ Every colour has one role across the paper:
     teal           the copy model and its theory
     browns         names (dark, mid and light for the record, the binned means and the model)
     indigo, moss, rose   the three classes of conventions: coined names, near-synonyms, habits of style
-    vermilion      gpt-oss-20b in the laboratory
-    amber          GPT-6.1 Sol in the laboratory
+    blue           gpt-oss-20b in the laboratory (Okabe-Ito blue)
+    orange         GPT-6.1 Sol in the laboratory (Okabe-Ito orange)
+    the four other laboratory models take the remaining Okabe-Ito colours (greens, reddish purple, vermilion)
     slate, grey    secondary series, text and references
 """
 import matplotlib
@@ -30,10 +31,11 @@ CLASS_COLOR = {'coined': (INDIGO, 'coined names'),
 NAME_BROWN = '#8c5a1e'   # names: binned empirical name features
 NAME_DARK = '#4f3210'    # names: a darker shade for a third series
 NAME_LIGHT = '#c49a6c'   # names: the copy model
-OSS = '#c8573e'          # gpt-oss-20b (vermilion)
-SOL = AMBER              # GPT-6.1 Sol
-# the other laboratory models (Supplementary Information): blues for Gemma 4, purple for Qwen, green for Mistral
-GEMMA31, GEMMA26, QWEN, MINISTRAL = '#2f5d9b', '#86a9d6', '#7b5ea7', '#4f8f5b'
+OSS = '#0072B2'          # gpt-oss-20b (blue; Okabe-Ito, safe for colour-blind readers)
+SOL = '#E69F00'          # GPT-6.1 Sol (orange; Okabe-Ito)
+# the other laboratory models (Supplementary Information), Okabe-Ito as well: two greens for Gemma 4, reddish purple
+# for Qwen, vermilion for Mistral
+GEMMA31, GEMMA26, QWEN, MINISTRAL = '#009E73', '#7FCFB9', '#CC79A7', '#D55E00'
 LAB_MODELS = [   # file name, label, colour, marker
     ('gpt-oss-20b', 'gpt-oss-20b', OSS, 'o'), ('gpt-6.1-sol', 'GPT-6.1 Sol', SOL, 'D'),
     ('gemma-4-31b', 'Gemma 4 31B', GEMMA31, 's'), ('gemma-4-26b-a4b', 'Gemma 4 26B-A4B', GEMMA26, 's'),

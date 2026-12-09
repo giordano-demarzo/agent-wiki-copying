@@ -261,10 +261,10 @@ def main(full=False):
     name_fit = fit_names(nm.records(ds, feats, groups))
     form_fit = fit_forms(form_records(ds, forms['keep']))
     labels = dict(pages=['share of the feed, own task', 'share of the feed, other task', 'in the feed, own task',
-                         'own task', 'log(1 + handles on the page)'],
+                         'own task', 'log(1 + agents on the page)'],
                   names=['share among page authors, own task', 'share in the feed, own task',
                          'share out of view, own task', 'share in the feed, other tasks',
-                         'first page without earlier task-mates'],
+                         'first page without earlier same-task agents'],
                   forms=['share on the page', 'share in the feed, own task', 'share out of view, own task',
                          'share in the feed, other tasks'])
     for key, res, unit in (('pages', pages, 'candidates'), ('names', name_fit, 'records'), ('forms', form_fit, 'first uses')):

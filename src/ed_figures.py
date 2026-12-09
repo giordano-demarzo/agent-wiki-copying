@@ -187,7 +187,7 @@ def ed2(say):
     ax.axhline(0, color=GREY, lw=0.7)
     ax.set_xticks(range(len(ws)))
     ax.set_xticklabels([f'{w:g}' for w in ws])
-    ax.set_xlabel('task-mates born in the last (h)')
+    ax.set_xlabel('same-task agents born in the last (h)')
     ax.set_ylabel('difference between coefficients')
     ax.set_ylim(-0.3, 0.7)
     ax.legend(frameon=False, fontsize=5.2, loc='upper right', handlelength=1.2)

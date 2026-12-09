@@ -1,5 +1,5 @@
 """Figure 3 of the paper (fig3_model): one model reproduces the collective, and can be solved.
-(a) handles per page, record and model (median and 5-95% over 200 runs), with the Borel distribution;
+(a) agents per page, data and model (median and 5-95% over 200 runs), with the Borel distribution;
 (b) the distance from the prior along the prior-strength axis s = mu_A + mu_B, normalized by the
     fluctuation of N independent choices, sqrt(pi (1 - pi) / N), on log-log axes: the 1/s law of the
     Poisson branching argument (line, the root mean square; band, where single realizations fall), the
@@ -229,7 +229,7 @@ def prior_checks(say):
            if r['kept'] and not r['floored'] and np.isfinite(r['devn_hat'])]
     xs, ys, lo, hi = binned(pts, {'coined'}, 'devn', True, True, EDGES_LOG, 's_floor')
     ax.errorbar(xs, ys, yerr=[lo, hi], fmt='o', color=MODEL, ms=4.0, lw=1.2, capsize=2, mfc='white', mew=1.1, zorder=6,
-                label='refitted as the record')
+                label='refitted as the data')
     say('(c) model refitted as the record, binned at the refitted s: '
         + ' '.join(f's={x:.3f}:{v:.3g} (1/s {1 / x:.3g}, ratio {v * x:.2f})' for x, v in zip(xs, ys))
         + f' (per bin {bin_counts(pts, {"coined"}, "devn", EDGES_LOG, "s_floor")})')
@@ -247,9 +247,25 @@ def curve_legend(ax, loc='upper right', theory=True):
         ax.plot([], [], 'o', color=NAME_BROWN, ms=3.0, label='names, simulations')
     else:
         ax.fill_between([], [], [], color=GREY, alpha=0.35, lw=0, label='simulations (10-90%)')
-    ax.plot([], [], 'o', color=MODEL, ms=4.0, mfc='white', mew=1.1, label='conventions, record')
-    ax.plot([], [], 's', color=NAME_BROWN, ms=4.0, mfc='white', mew=1.1, label='names, record')
+    ax.plot([], [], 'o', color=MODEL, ms=4.0, mfc='white', mew=1.1, label='conventions, data')
+    ax.plot([], [], 's', color=NAME_BROWN, ms=4.0, mfc='white', mew=1.1, label='names, data')
     ax.legend(frameon=False, fontsize=5.4, loc=loc, handlelength=1.6)
+
+
+def one_legend(ax):
+    """Fig. 3b: every entry in one legend to the right of the panel, theory and simulations first, then the data
+    (binned means and the conventions one by one, by class)."""
+    h = [ax.plot([], [], '-', color=SLATE, lw=1.3)[0],
+         ax.fill_between([], [], [], color=SLATE, alpha=0.2, lw=0),
+         ax.plot([], [], 'o', color=MODEL, ms=3.0, ls='')[0],
+         ax.plot([], [], 'o', color=NAME_BROWN, ms=3.0, ls='')[0],
+         ax.plot([], [], 'o', color=MODEL, ms=4.0, mfc='white', mew=1.1, ls='')[0],
+         ax.plot([], [], 's', color=NAME_BROWN, ms=4.0, mfc='white', mew=1.1, ls='')[0]]
+    h += [ax.plot([], [], mk, color=col, ms=3.4, mec=INK, mew=0.3, alpha=0.7, ls='')[0] for mk, col in MARK.values()]
+    labels = ['theory, $1/s$', 'theory, 10-90% of realizations', 'conventions, simulations', 'names, simulations',
+              'conventions, data (binned)', 'names, data (binned)'] + [LABEL[k] for k in MARK]
+    ax.legend(h, labels, frameon=False, fontsize=5.4, loc='center left', bbox_to_anchor=(1.03, 0.5), handlelength=1.6,
+              borderaxespad=0)
 
 
 def symbol_legend(fig, ax, y=-0.17):
@@ -274,12 +290,12 @@ def main():
         + ', '.join(f'{n} (s {a:.3f} -> {b:.3f})' for n, a, b in floored))
 
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.1))
-    plt.subplots_adjust(wspace=0.4)
+    plt.subplots_adjust(wspace=0.4, right=0.78)
 
     ax = axes[0]
     panel(ax, 'a')
     u, y = ccdf(pages['inputs']['handles_per_page'])
-    ax.loglog(u, y, '-', color=INK, lw=1.1, drawstyle='steps-post', label='record')
+    ax.loglog(u, y, '-', color=INK, lw=1.1, drawstyle='steps-post', label='data')
     cc = mod['pages']['ccdf']
     grid = np.arange(1, cc.shape[1] + 1)
     med = np.median(cc, 0)
@@ -290,13 +306,12 @@ def main():
     ax.loglog(k, b, '-', color=SLATE, lw=1.3, label='copy model, theory')
     ax.set_xlim(0.9, 200)
     ax.set_ylim(1e-3, 1.1)
-    ax.set_xlabel('handles per page, $k$')
+    ax.set_xlabel('agents per page, $k$')
     ax.set_ylabel('P($K \\geq k$)')
     ax.legend(frameon=False, fontsize=5.6, loc='lower left')
 
     distance_panel(axes[1], 'b', mod['fig3'], n_model, pts, say)
-    curve_legend(axes[1], loc='lower left')
-    symbol_legend(fig, axes[1])
+    one_legend(axes[1])
     counts = {stat: {k: sum(1 for p in pts if p['kind'] in ks and np.isfinite(p[stat]))
                      for k, ks in (('forms', FORMS), ('names', NAMES))} for stat in ('gap', 'vol', 'dev', 'devn')}
     say(f'points: {counts}')

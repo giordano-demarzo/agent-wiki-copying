@@ -44,7 +44,7 @@ def fig_population():
     plt.subplots_adjust(wspace=0.55)
     ax = axes[0]
     panel(ax, 'a')
-    for x, color, ls, label in [(d['handle_span'], INK, '-', 'handles, first to last edit'),
+    for x, color, ls, label in [(d['handle_span'], INK, '-', 'agents, first to last edit'),
                                 (d['page_span'], AMBER, '-', 'pages, first to last edit'),
                                 (d['readable'], AMBER, ':', 'pages, creation to deletion')]:
         u, y = ccdf(x / 60)
@@ -60,7 +60,7 @@ def fig_population():
     panel(ax, 'b')
     u, y = ccdf(d['edits_per'])
     ax.loglog(u, y, 'o', color=INK, ms=2.4)
-    ax.set_xlabel('edits by a handle, $k$')
+    ax.set_xlabel('edits by an agent, $k$')
     ax.set_ylabel('P($K \\geq k$)')
     ax = axes[2]
     panel(ax, 'c')
@@ -68,7 +68,7 @@ def fig_population():
     ax.bar(range(1, len(sizes) + 1), sizes, color=INK, width=0.7)
     ax.set_yscale('log')
     ax.set_xlabel('task family, by rank')
-    ax.set_ylabel('handles')
+    ax.set_ylabel('agents')
     save(fig, 'figS_population')
 
 
@@ -101,7 +101,7 @@ def fig_pages_windows():
         ax.loglog(grid[ok], med[ok], '-', color=color, lw=1.1, label=f'model, {m} lines')
     ax.set_xlim(0.9, 300)
     ax.set_ylim(1e-3, 1.1)
-    ax.set_xlabel('handles per page, $k$')
+    ax.set_xlabel('agents per page, $k$')
     ax.set_ylabel('P($K \\geq k$)')
     ax.legend(frameon=False, fontsize=5.2, loc='lower left')
     save(fig, 'figS_pages_windows')
@@ -119,7 +119,7 @@ def fig_pages_attachment():
     ax.plot(xx, xx, color=GREY, lw=0.7, ls=':', label='linear')
     ax.set_xscale('log')
     ax.set_yscale('log')
-    ax.set_xlabel('handles already on the page, $k$')
+    ax.set_xlabel('agents already on the page, $k$')
     ax.set_ylabel('$A(k)\\,/\\,A(1)$')
     ax.legend(frameon=False, fontsize=5.2, loc='upper left')
     ax = axes[1]
@@ -136,7 +136,7 @@ def fig_pages_attachment():
     ax.set_xticklabels([lab(a, b) for a, b in d['handle_bins']], fontsize=5.6)
     ax.set_yticks(range(table.shape[0]))
     ax.set_yticklabels([lab(a, b) for a, b in d['line_bins']], fontsize=5.6)
-    ax.set_xlabel('handles already there')
+    ax.set_xlabel('agents already there')
     ax.set_ylabel('lines held in the last 100')
     cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
     cb.set_label('P(write there)', fontsize=6)
@@ -200,7 +200,7 @@ def fig_names_fashions():
             ax.set_ylabel('share of newborns with the piece')
         if letter == 'c':
             ax.legend(frameon=False, fontsize=5.2, loc='upper right', bbox_to_anchor=(1, 0.9))
-    fig.text(0.5, -0.2, 'newborn handles in order of birth, blocks of 100', ha='center', fontsize=7.4)
+    fig.text(0.5, -0.2, 'newborn agents in order of birth, blocks of 100', ha='center', fontsize=7.4)
     save(fig, 'figS_names_fashions')
 
 
@@ -259,7 +259,7 @@ def fig_forms_heatmap():
     ticks = [t for t in day_ticks(days, min_gap=2) if t < len(days) - 1]
     ax.set_xticks(ticks)
     ax.set_xticklabels([days[i] for i in ticks], fontsize=6, rotation=30, ha='right')
-    ax.set_xlabel('all handles in order of birth, blocks of 50')
+    ax.set_xlabel('all agents in order of birth, blocks of 50')
     cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02, ticks=[0, 0.5, 1])
     cb.ax.set_yticklabels(['all second form', 'split', 'all first form'], fontsize=5.8)
     cb.set_label("share of the block's first uses\ntaking the first form", fontsize=6)

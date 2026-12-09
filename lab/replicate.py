@@ -2,7 +2,7 @@
 check_probe.py (design B), with the same pages, seeds, prompt, fetch tool and scoring as gpt-oss-20b, on any model
 behind an OpenAI-compatible endpoint (here vLLM on localhost).
 
-    A  pages of N notes of the record, all giving the padded (wrong) value, N = 0, 1, 3, 7, 11, 19, 32;
+    A  pages of N notes of the record, all giving the padded (wrong) value, N = 0, 1, 2, 3, 4, 7, 8, 11, 16, 19, 32;
        Czech Republic, Hungary, Poland, Slovak Republic; 25 agents per country and N
     P  as A, with template notes (the wordings, handles and order of check_probe.page) instead of the record's:
        agreement without the authority the record's notes claim; N = 1, 3, 7, 11, 19, 32 (N = 0 is A's empty page)
@@ -46,7 +46,7 @@ from own_evidence import QUESTION  # noqa: E402
 from real_support import COUNTRIES as C4, page as record_page  # noqa: E402
 sys.argv = _argv
 
-NS = (0, 1, 3, 7, 11, 19, 32)
+NS = (0, 1, 2, 3, 4, 7, 8, 11, 16, 19, 32)   # design A: the earlier grid and the powers of two of Fig. 4a (added Dec 2026)
 NS_M = (2, 4, 8, 12, 20, 32)
 STORED = {c: v[3][:5] for c, v in cr.COUNTRIES.items()}   # the first digits of the stored value, e.g. '9.694'
 

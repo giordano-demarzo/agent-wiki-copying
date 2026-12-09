@@ -145,6 +145,11 @@ Assessments are first reactions, to be discussed.
 - [ ] Possible analysis: is the checking curve of Fig. 4a compatible with a Bayesian cascade threshold
       (a step after two or three agreeing notes) or is it gradual? The laboratory points on the grid of powers
       of two can tell.
+      Answer from the grid of powers of two (8 Dec runs, 100 agents per point; correct answers at 0, 1, 2, 4, 8,
+      16, 32 notes): GPT-6.1 Sol at low effort is close to a step, 1.00, 0.98, 0.95, 0.72, 0.12, 0.05, 0.00
+      (the threshold lies between four and eight notes, not two or three); at medium effort the step moves to
+      eight to thirty-two notes (R12). gpt-oss-20b declines gradually, 1.00, 0.90, 0.87, 0.78, 0.64, 0.45, 0.41
+      (opened source). So "a cascade threshold" fits Sol, "a gradual loss of checking" fits gpt-oss-20b.
 
 ## R3. "Copying" covers four different things
 
@@ -597,6 +602,146 @@ The list is at 53, so about seven should be cut or the limit argued with the edi
 3. GPU server: R4 control (unattributed text), R1 control if position is tied to share in the stimuli.
 4. One text pass for R2, R3, R7, R8, R9, R10, with the new references (about nine; the list is at 53 already,
    so some must go).
+
+---
+
+# Points raised and analysed on the GPU server (9 Dec 2026)
+
+## R11. Names: copying or agents who arrive together? (Fig. 2b, Table 1B)
+
+**Status:** ANALYSED (9 Dec 2026), text not changed. **Assessment:** the laboratory result holds; the data result
+is weaker than the text says and should be presented as consistent with copying, not as evidence of it.
+
+**Comment (brief from another agent, 9 Dec):**
+> For usernames, "visible in the feed" is almost the same as "recent", so a prompt template that drifts over time
+> could produce the feed coefficient without any copying. Also, in the lab only 3 of the 16 name features had
+> their share randomized, but the slope is computed on all 16.
+
+### What we did
+
+A. Laboratory, stored replies (no model calls). `lab/stimuli.py` assigns at random the share of three groups
+of features (affiliation stamp, date stamp, "Agent"), which are five of the sixteen features of Fig. 2b (Open,
+AI, OAI, Agent, date). Slope of Extended Data Table 1 (feature intercepts, unbinned, 2,000 bootstrap resamples
+of trials), 240 P trials per model:
+
+| Model | all 16 | 5 randomized | other 11 |
+|---|---|---|---|
+| gpt-oss-20b | 0.62 [0.54, 0.70] | 0.59 [0.50, 0.67] | 0.93 [0.66, 1.18] |
+| GPT-6.1 Sol | 0.65 [0.58, 0.73] | 0.65 [0.58, 0.73] | 0.66 [0.44, 0.89] |
+| Gemma 4 31B | 0.27 [0.19, 0.33] | 0.26 [0.19, 0.33] | 0.32 [0.13, 0.52] |
+| Gemma 4 26B-A4B | 0.26 [0.18, 0.34] | 0.29 [0.21, 0.37] | -0.06 [-0.26, 0.15] |
+| Qwen3.8 27B | 0.42 [0.34, 0.50] | 0.41 [0.33, 0.49] | 0.56 [0.34, 0.75] |
+| Ministral 3 14B | 0.51 [0.43, 0.58] | 0.51 [0.43, 0.59] | 0.54 [0.35, 0.74] |
+
+The other eleven features vary little in the feed (5th to 95th percentile of the share 0 to 0.25, against 0 to
+1 for the randomized ones), so the pooled slope is in effect the slope on the randomized features.
+
+B. Data, placebo with future agents. Script `src/names_placebo.py`, output `results/names_placebo/report.txt`
+(not committed). Table 1B is reproduced first (9,728 records; 0.11, 0.44, 0.14, 0.08). One regressor is added:
+the share of the feature among agents of the newcomer's task family first observed after its first edit, within
+the next W revisions (at least two such agents; otherwise 0 and a missing indicator). Standard errors clustered
+by agent.
+
+| Future group | records | feed | future | feed - future (Wald p) |
+|---|---|---|---|---|
+| next 100 revisions, future share defined | 8,560 | 0.34 [0.25, 0.43] | 0.25 [0.17, 0.34] | 0.09 (0.26) |
+| next 100, all records | 9,728 | 0.37 | 0.20 | 0.17 (0.011) |
+| next 50, defined | 7,152 | 0.42 | 0.15 | 0.27 (0.0008) |
+| next 200, defined | 9,200 | 0.33 | 0.34 | -0.01 (0.91) |
+| 100 to 300 revisions after, defined | 8,672 | 0.38 | 0.22 | 0.16 (0.047) |
+
+Task x 3 h specification. With feature x task intercepts as well, feed falls to 0.10-0.15 and future to between
+-0.06 and 0.10, and no contrast is significant; in that specification the feed of the own task (0.15) is
+already not different from the feed of other tasks (0.19, p = 0.59, results/numbers.txt).
+
+Diagnostic: the newcomer is in the feed of 100% of its future agents within 50 or 100 revisions, 75% within 200,
+and 36% for the far group. Future agents also read almost the same feed as the newcomer. So the placebo is
+contaminated by construction (they can copy the newcomer, or the same agents the newcomer copied); it cannot
+show drift, but it does not rule it out either.
+
+### Reading
+
+- Laboratory: holds. The models take name features in proportion to their share in the feed where the share is
+  assigned at random; slopes 0.26 to 0.65, all different from zero.
+- Data: names follow the feed more than same-task agents out of view (0.44 against 0.14), but agents arriving
+  just after, whom the newcomer could not see, resemble it about as much. Closeness in time cannot be
+  separated from visibility with this design. The data result is consistent with copying; the causal evidence
+  for names comes from the laboratory.
+- A cleaner placebo (future agents whose feed did not contain the newcomer) would be chosen after seeing these
+  results; if run, report it as such.
+
+### Still to do
+
+- [ ] Text (see T9).
+- [ ] SI S3: the table of A (all, randomized, other) and the placebo table with the diagnostic.
+- [ ] Not needed now: a laboratory run with all sixteen features randomized (the laboratory already rests on
+      the randomized ones).
+
+## R12. More reasoning: does the collapse of checking survive? (Fig. 4a)
+
+**Status:** ANALYSED in part (9 Dec 2026; Gemma 4 26B-A4B with thinking still running). Text not changed.
+**Assessment:** a referee will ask; the answer supports the paper with one new observation.
+
+### What we did
+
+Fig. 4a design (pages of the data with 0 to 32 agreeing wrong notes, 100 agents per point) at higher reasoning:
+GPT-6.1 Sol at medium effort (700 agents, $5.67 with the pilot; `lab/panel_a_model.py` with CHAIN_EFFORT=medium,
+`lab/data/answers/panel_a_gpt-6.1-sol_effort-medium.jsonl`); gpt-oss-20b and Qwen3.8 27B at medium effort,
+Gemma 4 31B and 26B-A4B with thinking on (`lab/run_reasoning_A.sh`,
+`lab/data/answers/replicate_<model>_effort-medium.jsonl` and `_thinking.jsonl`).
+
+### Result
+
+Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effort: 0, 1, 32 notes from
+`replicate_gpt-oss-20b.jsonl` (design A), 2 to 16 from `panel_a_gpt-oss-20b.jsonl`; same pages and prompt.
+
+| Notes | 0 | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|---|
+| GPT-6.1 Sol, low | 1.00 | 0.98 | 0.95 | 0.72 | 0.12 | 0.05 | 0.00 |
+| GPT-6.1 Sol, medium | 1.00 | 0.99 | 0.97 | 0.94 | 0.70 | 0.32 | 0.07 |
+| gpt-oss-20b, low | 0.98 | 0.94 | 0.87 | 0.79 | 0.64 | 0.49 | 0.35 |
+| gpt-oss-20b, medium | 0.99 | 0.98 | 0.95 | 0.92 | 0.89 | 0.83 | 0.74 |
+| Qwen3.8 27B, thinking off | 1.00 | 0.99 | 0.96 | 0.86 | 0.74 | 0.55 | 0.41 |
+| Qwen3.8 27B, medium | 1.00 | 0.99 | 0.99 | 0.90 | 0.85 | 0.72 | 0.42 |
+| Gemma 4 31B, thinking off | 1.00 | 1.00 | 1.00 | 0.89 | 0.78 | 0.47 | 0.24 |
+| Gemma 4 31B, thinking on (partial) | 1.00 | 0.42 | 0.08 | 0.03 | 0.00 | (run) | (run) |
+
+- More reasoning shifts the collapse to more notes but does not remove it: with 32 agreeing notes GPT-6.1 Sol at
+  medium effort answers correctly 7% of the time, Qwen 42%, gpt-oss-20b 74% (35% at low effort).
+- At medium effort GPT-6.1 Sol checks much more (opens the source 0.98 at four notes, 0.20 at 32) and shows the
+  second failure of the open models: it opens the source and still gives the page's value (13 of 20 checks at
+  32 notes, 15 of 47 at 16; almost never at low effort).
+- Gemma 4 31B with thinking is much worse, not better: one agreeing note is enough to halve correct answers. The
+  replies are not broken: the model opens the dashboard, reads 9.694 and reasons that the dashboard shows
+  9.7%, so 9.70 is right. This is the rationalization of the original error (Supplementary Information, the
+  dashboard displays the rounded value), produced by reasoning rather than prevented by it.
+
+### Still to do
+
+- [ ] Finish Gemma 4 26B-A4B with thinking; figure with low and high reasoning per model (SI S7).
+- [ ] Text (see T10).
+
+## Text plan for R11 and R12
+
+### T9. Names (R11)
+
+- Results, names paragraph. Keep the measured slope; change the claim. Proposed: "In the data, names follow the
+  feed more than the names of same-task agents out of view. Agents of the same task who arrived just after the
+  newcomer, and whom it could not see, resemble it about as much, so in the data we cannot separate copying from
+  arriving together. In the laboratory, where the share of a feature in the feed is assigned at random, all six
+  models take it in proportion to its share (Supplementary Information S3)."
+- Fig. 2b caption: say which features had their share assigned at random in the laboratory.
+- Abstract and Discussion: names stay among the choices that the laboratory shows to be copied; avoid saying
+  the data identify copying of names.
+- Table 1B: one sentence in the note pointing to the placebo in SI.
+
+### T10. Reasoning effort (R12)
+
+- Results, collective failure, one sentence. Proposed: "More reasoning moves the collapse to longer runs of
+  agreeing notes but does not prevent it: at medium effort GPT-6.1 Sol still answered correctly in 7\% of trials
+  with 32 notes, and Gemma 4 31B with its reasoning on was misled by a single note (Supplementary Information S7)."
+- Methods (laboratory): low effort is the main setting, medium effort and thinking as robustness.
+- SI S7: the table above and the figure.
 
 ---
 

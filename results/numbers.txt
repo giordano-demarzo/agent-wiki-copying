@@ -431,10 +431,10 @@ synthetic notes, GPT-6.1 Sol, N=20: 750 agents; P(checks) 0.99; mixed minus unan
 4c gpt-6.1-sol start 32: 20 chains, 600 agents, errors 0; wrong at agents 1-10 1.00, 11-30 1.00 [1.00, 1.00]; agent 30 wrong in 20 of 20 chains; never right 20; check rate, agents 11-30 0.00
 models gpt-oss-20b: A 700 (3 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (5 without an answer), M 600 (3 without an answer)
 models GPT-6.1 Sol: R 1100 (0 without an answer), P 600 (0 without an answer), B 750 (0 without an answer)
-models Gemma 4 31B: A 700 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
-models Gemma 4 26B-A4B: A 700 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
-models Qwen3.8 27B: A 700 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
-models Ministral 3 14B: A 700 (0 without an answer), R 1100 (1 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
+models Gemma 4 31B: A 1100 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
+models Gemma 4 26B-A4B: A 1100 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
+models Qwen3.8 27B: A 1100 (0 without an answer), R 1100 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
+models Ministral 3 14B: A 1100 (0 without an answer), R 1099 (0 without an answer), P 600 (0 without an answer), B 1375 (0 without an answer)
 gpt-oss-20b controls: design M (half right) P(checks) 2:0.90 4:0.81 8:0.66 12:0.60 20:0.53 32:0.43; design R repeated, P(checks) 0.54; medium effort 0.93
 
 === How to write, all handles ===

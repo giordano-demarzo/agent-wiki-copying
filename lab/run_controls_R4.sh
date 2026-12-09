@@ -15,8 +15,15 @@ for name in $MODELS; do
   pid=$!
   until curl -sf localhost:8011/v1/models > /dev/null || ! kill -0 $pid 2>/dev/null; do sleep 5; done
   if ! kill -0 $pid 2>/dev/null; then echo "== $name: the server failed, see $log"; continue; fi
-  if [ "$name" = gpt-oss-20b ]; then opts=""; else opts="--temperature 1.0 --reasoning-effort="; fi
-  for c in scrambled own; do
+  case "$name" in                       # as the runs of Fig. 2 (see README); Qwen at low effort, Ministral with JSON output
+    gpt-oss-20b)     opts="" ;;
+    qwen3.8-27b)     opts="--temperature 1.0 --reasoning-effort low" ;;
+    ministral-3-14b) opts="--temperature 1.0 --reasoning-effort= --json-mode" ;;
+    *)               opts="--temperature 1.0 --reasoning-effort=" ;;
+  esac
+  conds="scrambled own"
+  [ "$name" = qwen3.8-27b ] && conds="R4_original scrambled own"   # the original pages again, with these settings
+  for c in $conds; do
     out=data/replies_${name}_$c.jsonl
     python run.py --model "$name" --base-url http://localhost:8011/v1 --trials data/trials_$c.jsonl --kinds W,WB \
         --out "$out" --concurrency 64 $opts > logs/R4_${name}_$c.log 2>&1

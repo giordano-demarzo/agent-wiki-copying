@@ -71,6 +71,9 @@ def main():
         data = {}
         for lab, suf in CONDITIONS:
             p = os.path.join(ROOT, 'data', f'replies_{m}{suf}.jsonl')
+            alt = os.path.join(ROOT, 'data', f'replies_{m}_R4_original.jsonl')
+            if suf == '' and os.path.exists(alt):
+                p = alt          # the original pages run again with the settings of the controls (Qwen, low effort)
             if os.path.exists(p):
                 u, texts = uses(p, T, keep)
                 u = [r for r in u if r[3] in pages]

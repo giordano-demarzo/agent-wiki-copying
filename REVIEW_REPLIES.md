@@ -172,7 +172,7 @@ Assessments are first reactions, to be discussed.
 
 ## R4. Social copying or continuation of the context?
 
-**Status:** OPEN. Needs a new laboratory control (GPU server). **Assessment:** accept; a referee will ask.
+**Status:** ANALYSED (9 Dec 2026, controls D and B in six models below). **Assessment:** accept; authorship does not matter, meaning does.
 
 > Copia sociale o continuazione del contesto? Un referee di NLP dirà che un modello che scrive CONFIRMED su una
 > pagina piena di CONFIRMED fa in-context learning, non apprendimento sociale. In psicolinguistica si chiama
@@ -187,27 +187,69 @@ Assessments are first reactions, to be discussed.
 - Existing evidence to check: the SI already has synthetic template notes against notes of the data for the
   answers (only gpt-oss-20b is misled by the synthetic ones). That is a related contrast, not this control.
 
-### First test: scrambled words (control D, GPT-6.1 Sol, 9 Dec 2026)
+### Controls D (scrambled words) and B (own notes), six models (9 Dec 2026)
 
-`lab/stimuli_scrambled.py` takes 197 W pages (seed 7) and puts the words of each note in random order, keeping
-the signature at its end, every convention instance as one unit, and the counts of every convention identical
-(checked; the order is drawn again until they are). Same feed and prompt; Sol at low effort, $1.78
-(`lab/data/replies_gpt-6.1-sol_scrambled.jsonl`). Compared with Sol's existing replies on the same 197 pages.
+**Status:** ANALYSED, text not changed.
 
-| Page | uses | pages | slope (95% bootstrap over pages) | with convention intercepts |
-|---|---|---|---|---|
-| original | 232 | 159 | 0.51 [0.37, 0.66] | 0.47 [0.34, 0.61] |
-| words scrambled | 170 | 126 | 0.22 [0.03, 0.42] | 0.18 [0.00, 0.34] |
+Stimuli. 195 W pages of the Fig. 2c experiment (seed 7), in three versions with the same feed, prompt, forms and
+shares (convention counts checked identical):
+- A, original: the page as in Fig. 2c, notes signed by other agents;
+- D, scrambled (`lab/stimuli_scrambled.py`): the words of each note in random order, every convention instance kept
+  as one unit, signatures kept at the end of each note, so the page still reads as notes of others but has no meaning;
+- B, own notes (`lab/stimuli_own.py`, kind WB in `lab/run.py`): every signer and mention replaced by one handle, and
+  the prompt says the agent signs as that handle and wrote every note on the page.
 
-Difference 0.29 [0.16, 0.43] (paired bootstrap over pages). Sol calls the page garbled or corrupted in 16 of 197
-replies (0 on the originals); without them the slope is 0.23 [0.04, 0.42]. Replies are as long (415 against 396
-characters).
+Runs: GPT-6.1 Sol at low effort ($3.55 for D and B; A from the existing replies); the five open models with the
+settings of the Fig. 2 runs (`lab/run_controls_R4.sh`; Qwen at low effort, with A run again with the same settings;
+Ministral with JSON output; a first try without these settings is kept in `lab/out/R4_first_try/`).
+Analysis `lab/stats_R4_controls.py` (output `results/stats_R4_controls.txt`): slope of the form of a use on its
+share on the page, scored as Fig. 2c, 2,000 bootstrap resamples of pages, paired across conditions.
 
-Reading: scrambling removes more than half of the copying. Surface frequency of the forms alone accounts for a
-small part (slope about 0.2, at the edge of zero); most of the effect needs a page that reads as notes. This is
-evidence against pure lexical priming, not yet evidence that the influence is social (control B, the agent's own
-notes, would test that). Caveat: a scrambled page also makes its forms less salient as a style to follow.
+| Model | A original | D scrambled | B own notes | A - D | A - B |
+|---|---|---|---|---|---|
+| GPT-6.1 Sol | 0.51 [0.36, 0.66] | 0.22 [0.03, 0.41] | 0.53 [0.39, 0.67] | 0.29 [0.15, 0.43] | -0.02 [-0.13, 0.10] |
+| gpt-oss-20b | 0.78 [0.66, 0.88] | 0.31 [0.05, 0.55] | 0.78 [0.65, 0.90] | 0.47 [0.23, 0.73] | 0.00 [-0.18, 0.16] |
+| Gemma 4 31B | 0.91 [0.82, 1.00] | 0.49 [0.33, 0.65] | 0.90 [0.81, 0.98] | 0.42 [0.27, 0.57] | 0.02 [-0.07, 0.11] |
+| Gemma 4 26B-A4B | 0.82 [0.70, 0.93] | 0.73 [0.58, 0.89] | 0.86 [0.77, 0.95] | 0.09 [-0.07, 0.24] | -0.04 [-0.15, 0.07] |
+| Qwen3.8 27B | 0.77 [0.66, 0.87] | 0.50 [0.29, 0.68] | 0.76 [0.65, 0.87] | 0.27 [0.12, 0.44] | 0.01 [-0.11, 0.13] |
+| Ministral 3 14B | 0.71 [0.59, 0.83] | 0.57 [0.43, 0.69] | 0.76 [0.66, 0.86] | 0.14 [0.00, 0.28] | -0.05 [-0.17, 0.06] |
 
+Sol calls a scrambled page garbled in 16 of 195 replies (slope without them 0.23); the open models in 0 to 3.
+
+Reading:
+- Authorship does not matter. In all six models copying is the same whether the notes are presented as other
+  agents' or as the agent's own (A - B between -0.05 and 0.02, intervals within about +-0.15).
+- Meaning matters. Scrambling the words lowers copying in all six, by half or more in four of them (Sol, gpt-oss,
+  Gemma 4 31B, Qwen), little in Gemma 4 26B-A4B and Ministral. The frequency of the forms alone gives a slope of 0.2
+  to 0.7, so some copying is lexical; most of it, for most models, needs a page that reads as text.
+- So the comment is right on the mechanism: what we measure is alignment with the text in context, not an
+  influence that depends on who wrote it. It is not pure lexical priming either. The collective results do not
+  depend on this: for conventions to spread it is enough that each agent aligns with what it reads.
+- Limits: in B the notes keep their original wording, which sometimes addresses others ("please reply here"), so
+  the manipulation is the signatures and one sentence of the prompt. A scrambled page also makes its forms less
+  salient as a style to follow.
+
+### Text (proposal, see T3)
+
+- Introduction, definition of copying (T3), keep as proposed: "By copying we mean a behavioral regularity, the
+  tendency of an agent to take the form it sees, and we make no claim about the process inside the model that
+  produces it."
+- Results or Methods, after the laboratory slopes of Fig. 2c, add: "Copying did not depend on authorship: presenting
+  the same page as the agent's own earlier notes left the slope unchanged in all six models. It depended on meaning:
+  with the words of each note in random order, and the same forms in the same proportions, the slope fell by half in
+  four of the six models (Supplementary Information S7)."
+- Discussion, limitation paragraph (T3): "what we call copying is a model conditioned on the output of its own
+  copies, close to in-context learning and to the alignment of speakers in dialogue" can now cite this control.
+- Language: "social influence" and "culture" should not suggest that agents respond to others as others. Check
+  the Discussion sentence "This disposition is enough to produce a form of culture" (T6) against this result.
+- SI S7: the table above and a paragraph on the stimuli.
+
+### Still to do
+
+- [ ] Text, as above.
+- [ ] Optional: a version of B with the notes rewritten in the first person, to remove the address to others.
+
+---
 
 ## R5. Proportional against conformist copying, tested in the standard way
 

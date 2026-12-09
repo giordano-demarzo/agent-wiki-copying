@@ -3,7 +3,7 @@
 (b) the distance from the baseline preference pi along the independence s = mu_A + mu_B (the probability
     of choosing without copying), normalized by the fluctuation of N choices made without copying,
     sqrt(pi (1 - pi) / N), on log-log axes: the 1/s scaling of the
-    Poisson branching argument (line, the root mean square; band, where single realizations fall), the
+    Poisson branching argument (line, the root mean square), the band where 90% of single simulated conventions fall, the
     simulations on the quarter-decade grid S_LOG (bullets, RMS over runs and directions) and the record
     (conventions, name features and months at their measured s, with RMS in quarter-decade bins). The exact moments of model_theory.py are not drawn.
 Also written: figS_consistency (the consistency within a page along the same axis) and
@@ -147,16 +147,33 @@ def axis_panel(ax, stat, letter, ylabel, log, sw, pts, say, median=True):
         ax.set_ylim(8e-4, 1.5)
 
 
-# quantiles of |Z| for a standard Gaussian Z: where single realizations fall around the RMS
-Z10, Z90 = 0.1257, 1.6449
+_BAND = []
+
+
+def sim_band():
+    """Where single simulated conventions and name features fall: the 5th and 95th percentile of the normalized
+    distance (5th and 95th percentile, as the band of Fig. 3a) over the runs of Fig. 3b (both kinds and all five directions pooled), at each s of the grid S_LOG."""
+    if not _BAND:
+        mod = load_cache('model.pkl')
+        par, sw = mod['par'], mod['fig3']
+        n_model = {'form': round(par['n_agents'] * par['edits'] * par['usage']), 'name': par['n_agents']}
+        lo, hi = [], []
+        for s in md.S_LOG:
+            v = np.concatenate([np.abs(sw[(k, s, p)]['final'] - p) / np.sqrt(p * (1 - p) / n_model[k])
+                                for k in ('form', 'name') for p in md.DIRECTIONS])
+            lo.append(np.percentile(v, 5))
+            hi.append(np.percentile(v, 95))
+        _BAND.extend([np.array(md.S_LOG), np.array(lo), np.array(hi)])
+    return _BAND
 
 
 def distance_axes(ax):
-    """The 1/s law of the Poisson branching argument (line, the root mean
-    square; band, the 10th to 90th percentile of single realizations for a
-    Gaussian final share) on the log-log axes of Fig. 3b."""
+    """The 1/s law of the Poisson branching argument (line, the root mean square) and the band where 90% of the
+    single simulated conventions and name features fall (5th to 95th percentile, from the simulations, not from a
+    Gaussian approximation), on the log-log axes of Fig. 3b."""
     g = np.logspace(np.log10(0.015), np.log10(1.15), 300)
-    ax.fill_between(g, Z10 / g, Z90 / g, color=SLATE, alpha=0.2, lw=0)
+    s, lo, hi = sim_band()
+    ax.fill_between(s, lo, hi, color=SLATE, alpha=0.2, lw=0)
     ax.plot(g, 1 / g, '-', color=SLATE, lw=1.3, zorder=4)
     ax.set_xlabel('independence, $s$')
     ax.set_ylabel('distance from the baseline\npreference, normalized')
@@ -169,10 +186,10 @@ def distance_axes(ax):
 
 
 def distance_panel(ax, letter, sw, n_model, pts, say):
-    """The normalized distance from the prior against the 1/s law of the Poisson
+    """The normalized distance from the baseline preference against the 1/s law of the Poisson
     branching argument (Eq. var of the paper, no heterogeneity term): the line is
-    the root mean square, the band the 10th to 90th percentile of single
-    realizations for a Gaussian final share; bullets are the RMS over the
+    the root mean square, the band the 5th to 95th percentile of single
+    simulated conventions and name features; bullets are the RMS over the
     simulations per kind, and the record its points and binned RMS."""
     panel(ax, letter)
     distance_axes(ax)
@@ -243,7 +260,7 @@ def prior_checks(say):
 def curve_legend(ax, loc='upper right', theory=True):
     if theory:
         ax.plot([], [], '-', color=SLATE, lw=1.3, label='theory, $1/s$')
-        ax.fill_between([], [], [], color=SLATE, alpha=0.2, lw=0, label='theory, 10-90% of realizations')
+        ax.fill_between([], [], [], color=SLATE, alpha=0.2, lw=0, label='simulations, 5-95% of conventions')
         ax.plot([], [], 'o', color=MODEL, ms=3.0, label='conventions, simulations')
         ax.plot([], [], 'o', color=NAME_BROWN, ms=3.0, label='names, simulations')
     else:
@@ -263,7 +280,7 @@ def one_legend(ax):
          ax.plot([], [], 'o', color=MODEL, ms=4.0, mfc='white', mew=1.1, ls='')[0],
          ax.plot([], [], 's', color=NAME_BROWN, ms=4.0, mfc='white', mew=1.1, ls='')[0]]
     h += [ax.plot([], [], mk, color=col, ms=3.4, mec=INK, mew=0.3, alpha=0.7, ls='')[0] for mk, col in MARK.values()]
-    labels = ['theory, $1/s$', 'theory, 10-90% of realizations', 'conventions, simulations', 'names, simulations',
+    labels = ['theory, $1/s$', 'simulations, 5-95% of conventions', 'conventions, simulations', 'names, simulations',
               'conventions, data (binned)', 'names, data (binned)'] + [LABEL[k] for k in MARK]
     ax.legend(h, labels, frameon=False, fontsize=5.4, loc='center left', bbox_to_anchor=(1.03, 0.5), handlelength=1.6,
               borderaxespad=0)

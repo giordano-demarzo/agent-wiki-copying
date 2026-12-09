@@ -105,6 +105,9 @@ preference, normalized"). Text on Overleaf:
       "five prior directions" -> "five baseline preferences"; "the fit puts one prior at zero, so that the direction $\pi$
       is not identified ... largest value of that prior" -> "the fit puts $\mu_A$ or $\mu_B$ at zero, so that $\pi$ is not
       identified ... largest value of that parameter".
+- [ ] `main.tex` l. 75, Fig. 3 caption, the band of (b) is now simulated, as in (a): "band, the 10th to 90th percentile of
+      single realizations for a Gaussian final share" -> "the grey bands show the 5th to 95th percentile of the simulations:
+      in (a) over 200 runs, in (b) over the single simulated conventions and name features at each $s$ (500 at each point)".
 - [ ] `main.tex` l. 90: "$\pi=\mu_A/s$ the share that the agents' prior alone would produce" -> "$\pi$ the baseline preference".
 - [ ] `main.tex` l. 95: "distance from the prior, normalized by the fluctuations of $N$ independent choices" -> "distance from the
       baseline preference, normalized by the fluctuations of $N$ choices made without copying".

@@ -88,17 +88,50 @@ Figure 4 (grid of powers of two):
 - [ ] `extended_data.tex`, Fig. ed:models_checking caption: "Pages of 0, 1, 3, 7, 11, 19 or 32 notes" -> "Pages of 0 to 32 notes
       (powers of two, and 3, 7, 11, 19)", once the open-model runs are in; colours as above.
 
-Terminology of the model (proposal of 9 Dec, to decide): one name per quantity, "prior probabilities" $\mu_A, \mu_B$,
-"prior strength" $s$, "baseline preference" $\pi$, rather than replacing "prior" everywhere (about 70 occurrences).
-- [ ] Fig. 3b axis "distance from the prior" -> "distance from the baseline preference" (figure: `src/fig4_model.py`).
-- [ ] `main.tex`: Fig. 3 caption "the share its prior alone would give, $\pi=\mu_A/s$" -> "the baseline preference $\pi=\mu_A/s$";
-      model paragraph "The share $\pi=\mu_A/s$ is its direction" -> "is the baseline preference"; "distance from the prior" (Results and
-      Methods, 4 times) -> "distance from the baseline preference"; Methods "independent-choice strength $s$" -> "prior strength $s$".
-
+Terminology of the model (decided 9 Dec, option B of REVIEW_REPLIES T5). $s$ is the **independence**, the probability
+that a choice does not copy; $\pi$ is the **baseline preference**, the form taken when the agent chooses on its own.
+"prior" is no longer used for either; $\mu_A=s\pi$ and $\mu_B=s(1-\pi)$ appear only in Methods and SI, where they are
+fitted. Figures done (`src/fig4_model.py`, `src/si_figures.py`: axes "independence, $s$" and "distance from the baseline
+preference, normalized"). Text on Overleaf:
+- [ ] `main.tex` l. 79-84, Eq. 1 and the paragraph after it. Write the equation as $P(A\mid\rho)=s\pi+(1-s)\rho$ only
+      (drop the $\mu$ form) and replace the definitions by: "Here $\rho$ is the share of option $A$ among what the agent
+      looks at. With probability $1-s$ the agent copies, taking the form of something in view, whether on the page, in
+      the feed or in its own earlier writing; with probability $s$ it chooses independently, taking $A$ with probability
+      $\pi$. We call $s$ the independence of the choice and $\pi$ the baseline preference. Independence is small for words
+      invented on the wiki, and large for capitalization and number formats, which are the language models' own way of
+      writing (Supplementary Information S4)." (Also fixes "the agent look at".)
+- [ ] `main.tex` l. 75, Fig. 3 caption (b): "Distance between the final share of a form and its baseline preference $\pi$,
+      in units of the fluctuation of $N$ choices made without copying, $\sqrt{\pi(1-\pi)/N}$, against the independence $s$."
+      "five prior directions" -> "five baseline preferences"; "the fit puts one prior at zero, so that the direction $\pi$
+      is not identified ... largest value of that prior" -> "the fit puts $\mu_A$ or $\mu_B$ at zero, so that $\pi$ is not
+      identified ... largest value of that parameter".
+- [ ] `main.tex` l. 90: "$\pi=\mu_A/s$ the share that the agents' prior alone would produce" -> "$\pi$ the baseline preference".
+- [ ] `main.tex` l. 95: "distance from the prior, normalized by the fluctuations of $N$ independent choices" -> "distance from the
+      baseline preference, normalized by the fluctuations of $N$ choices made without copying".
+- [ ] `main.tex` l. 97: "dependence of collective predictability on prior strength" -> "on independence"; "distance from the
+      prior" -> "from the baseline preference"; "where the prior is fitted on the same uses" -> "where $s$ and $\pi$ are fitted
+      on the same uses"; "When priors are weak, copying amplifies" -> "When agents rarely choose independently, copying
+      amplifies"; "when priors are strong" -> "when independence is high".
+- [ ] `main.tex` l. 104: "weak priors make collective outcomes difficult to predict" -> "low independence makes collective outcomes
+      difficult to predict"; "plays the role of the prior strength $s$" -> "plays the role of the independence $s$".
+- [ ] `main.tex` l. 106: "the effective prior strength $s$ depends on the collective state, and a page filled with notes repeating
+      a wrong value lowers it" -> "the effective independence $s$ ...". (With R6: independence also falls as more uses are in view.)
+- [ ] `main.tex` Methods l. 205-214: keep $\mu_A=s\pi$, $\mu_B=s(1-\pi)$ as the fitted parameters; "collective distance from the
+      prior" -> "from the baseline preference"; heading l. 233 "Collective distance from the prior" -> "Collective distance from
+      the baseline preference"; l. 271 "at its fitted priors" -> "at its fitted $s$ and $\pi$". Add once in Methods: "In the
+      noisy voter model $s$ is the noise or innovation rate \cite{kirman1993}."
+- [ ] `si.tex` (about 35 places), mechanical: "prior strength" -> "independence"; "prior probabilities" -> "parameters $\mu_A$
+      and $\mu_B$"; "fitted priors" / "fit of the priors" -> "fitted $s$ and $\pi$" / "fit of $s$ and $\pi$"; "puts one prior at
+      zero" -> "puts $\mu_A$ or $\mu_B$ at zero"; "both priors above zero" -> "$\mu_A$ and $\mu_B$ both above zero"; "strong
+      / weak prior" -> "high / low independence"; "distance from the prior" -> "from the baseline preference"; paragraph
+      heading l. 253 "What the prior strength counts" -> "What the independence counts". Keep l. 371 (a quotation) and change
+      l. 409 "the same priors or checking rates" -> "the same baseline preferences or checking rates".
+- [ ] `extended_data.tex` l. 24 "the strength of their prior for this choice" -> "their independence in this choice"; l. 32
+      "fitted priors" -> "fitted $s$ and $\pi$", "the prior probabilities $\mu_A$ and $\mu_B$" -> "the parameters $\mu_A$ and $\mu_B$".
 
 Captions and Methods:
 - [ ] Captions of Fig. 2 and Fig. 3: rewrite in full, plain sentences (for example "The grey band shows the 5th to 95th percentile of 200 simulated runs.").
-- [ ] Fig. 3 caption: "baseline preference" in place of "prior".
+- [ ] Fig. 3 caption: "baseline preference" in place of "prior" (covered by the terminology items above).
 - [ ] Methods, selection of conventions: state the purpose of the criteria first, then the settings.
 - [ ] Methods, regression: say which coefficients are effects and which are correction terms.
 - [ ] Methods: heading "Laboratory experiments of copying effects" in place of "Laboratory validation of copying".

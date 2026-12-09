@@ -1,7 +1,7 @@
 """SI figure: what drives checking in gpt-oss-20b, and how stable it is.
 
     (a) P(opens the source) against the number of notes of the record on the page, when all of them give the wrong
-        value (the runs of Fig. 4a, every page size) and when half of them were turned correct (design M of replicate.py, pages of 2, 4,
+        value (the runs of Fig. 4a, 0 to 32 notes by powers of two) and when half of them were turned correct (design M of replicate.py, pages of 2, 4,
         8, 12, 20 and 32 notes): checking falls with the length of the page, not with agreement.
     (b) P(opens the source) against the fraction of correct notes on pages of 20 notes of the record (design R, as
         Fig. 4b): the run of Fig. 4b, its repeat on the same pages, and the same pages at medium reasoning effort.
@@ -56,7 +56,7 @@ def main():
     # (a) length against agreement
     ax = axes[0]
     panel(ax, 'a')
-    na = sorted(a_orig)                     # every page size of the runs of Fig. 4a
+    na = [n for n in (0, 1, 2, 4, 8, 16, 32) if n in a_orig]   # the page sizes of Fig. 4a
     p = curve(ax, np.array(na), [a_orig[n] for n in na], fmt='o-', color=OSS, label='all wrong')
     M = load('replicate_gpt-oss-20b.jsonl', 'M')
     nm = sorted({r['n'] for r in M})

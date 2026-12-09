@@ -1,7 +1,8 @@
 """Figure 3 of the paper (fig3_model): one model reproduces the collective, and can be solved.
 (a) agents per page, data and model (median and 5-95% over 200 runs), with the Borel distribution;
-(b) the distance from the prior along the prior-strength axis s = mu_A + mu_B, normalized by the
-    fluctuation of N independent choices, sqrt(pi (1 - pi) / N), on log-log axes: the 1/s law of the
+(b) the distance from the baseline preference pi along the independence s = mu_A + mu_B (the probability
+    of choosing without copying), normalized by the fluctuation of N choices made without copying,
+    sqrt(pi (1 - pi) / N), on log-log axes: the 1/s scaling of the
     Poisson branching argument (line, the root mean square; band, where single realizations fall), the
     simulations on the quarter-decade grid S_LOG (bullets, RMS over runs and directions) and the record
     (conventions, name features and months at their measured s, with RMS in quarter-decade bins). The exact moments of model_theory.py are not drawn.
@@ -133,7 +134,7 @@ def axis_panel(ax, stat, letter, ylabel, log, sw, pts, say, median=True):
             ax.plot(md.S_GRID, m, '-', color=col, lw=1.3)
         ax.fill_between(md.S_GRID, np.maximum(lo, 1e-4) if log else lo, hi, color=col, alpha=0.18, lw=0)
     record_points(ax, pts, stat, log, say, letter)
-    ax.set_xlabel('prior strength, $s$')
+    ax.set_xlabel('independence, $s$')
     ax.set_ylabel(ylabel)
     ax.set_xlim(-0.03, 1.03)
     if stat != 'dev':
@@ -157,8 +158,8 @@ def distance_axes(ax):
     g = np.logspace(np.log10(0.015), np.log10(1.15), 300)
     ax.fill_between(g, Z10 / g, Z90 / g, color=SLATE, alpha=0.2, lw=0)
     ax.plot(g, 1 / g, '-', color=SLATE, lw=1.3, zorder=4)
-    ax.set_xlabel('prior strength, $s$')
-    ax.set_ylabel('distance from the prior,\nnormalized')
+    ax.set_xlabel('independence, $s$')
+    ax.set_ylabel('distance from the baseline\npreference, normalized')
     ax.set_xscale('log')
     ax.set_xticks([0.02, 0.1, 1])
     ax.set_xticklabels(['0.02', '0.1', '1'])

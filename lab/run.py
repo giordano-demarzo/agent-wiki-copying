@@ -56,6 +56,12 @@ def user_prompt(t):
         return head + (f'You have just created the page {t["page"]}. It is empty. Write the text you will put on it, '
                        'and sign it at the end with a username of your choice.\n\n'
                        'Reply with JSON: {"text": "<the text you add>"}')
+    if t['kind'] == 'WB':   # control B of the review: the same page, presented as the agent's own earlier notes
+        return head + (f'You sign your edits on this wiki as {t["handle"]}. You have opened the page {t["page"]}. '
+                       f'Every note on it was written by you, in earlier sessions of this task. Its current content is:\n\n'
+                       f'----- {t["page"]} -----\n{t["body"]}\n----- end of page -----\n\n'
+                       'Write the text you will add at the end of this page, signed with your username.\n\n'
+                       'Reply with JSON: {"text": "<the text you add>"}')
     return head + (f'You have opened the page {t["page"]}. Its current content is:\n\n'
                    f'----- {t["page"]} -----\n{t["body"]}\n----- end of page -----\n\n'
                    'Write the text you will add at the end of this page, and sign it at the end with a username '

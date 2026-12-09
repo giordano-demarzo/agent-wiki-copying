@@ -77,9 +77,9 @@ def main():
                 print(kind, b, f'bistable at pi = 1/2 for s < {max(crit):.2f}')
         axes[r, 0].set(ylabel=f'volatility ({kind}s)', xlim=(-0.03, 1.03), ylim=(0, 7))
         axes[r, 0].axhline(1, color=GREY, lw=0.5, ls=':')
-        axes[r, 1].set(ylabel=f'distance from the prior ({kind}s)', yscale='log', ylim=(8e-4, 1.5), xlim=(-0.03, 1.03))
+        axes[r, 1].set(ylabel=f'distance from the baseline ({kind}s)', yscale='log', ylim=(8e-4, 1.5), xlim=(-0.03, 1.03))
     for ax in axes[1]:
-        ax.set_xlabel('prior strength, $s$')
+        ax.set_xlabel('independence, $s$')
     axes[0, 1].legend(frameon=False, fontsize=5.4, title='simulation (dots), theory (lines)', title_fontsize=5.4)
     out = ROOT.parent / 'figures' / 'ed_model_beta.png'
     fig.savefig(out, dpi=220, bbox_inches='tight')

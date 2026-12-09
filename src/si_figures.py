@@ -282,7 +282,7 @@ def fig_forms_prior():
     ax.set_xscale('log')
     ax.set_xlim(0.009, 1)
     ax.set_ylim(0.3, 1.05)
-    ax.set_xlabel('prior strength $\\mu_A + \\mu_B$')
+    ax.set_xlabel('independence $s = \\mu_A + \\mu_B$')
     ax.set_ylabel('share of the prevailing form,\nlast fifth of first uses')
     ax.plot([], [], 'o', color=SLATE, ms=4, label='observed')
     ax.plot([], [], 'o', color=SLATE, ms=3.4, mfc='white', mew=0.9, label='bias ceiling $\\max(\\pi, 1-\\pi)$')
@@ -395,14 +395,14 @@ def fig_unpredictability():
     ax.set_xticks(range(len(show)))
     ax.set_xticklabels([f'{s:g}' for s in show])
     ax.set_ylim(-0.03, 1.03)
-    ax.set_xlabel('prior strength, $s$')
+    ax.set_xlabel('independence, $s$')
     ax.set_ylabel('final share of a form')
     ax = axes[1]
     panel(ax, 'b')
     for kind, col, lab in (('form', MODEL, 'forms'), ('name', AMBER, 'names')):
         sd = [2 * np.std(sw[(kind, s, 0.5)]['final']) for s in md.S_GRID]
         ax.plot(md.S_GRID, sd, 'o-', color=col, lw=1.2, ms=2.5, label=lab)
-    ax.set_xlabel('prior strength, $s$')
+    ax.set_xlabel('independence, $s$')
     ax.set_ylabel('2 s.d. of the final share')
     ax.set_ylim(0, 1.02)
     ax.legend(frameon=False, fontsize=5.6)
@@ -422,7 +422,7 @@ def fig_prior_direction():
             for p in md.DIRECTIONS:
                 m = md.curve(sw, kind, stat, directions=(p,))[0]
                 ax.plot(md.S_GRID, m, ls, color=col[p], lw=1.1, label=f'{"forms" if kind == "form" else "names"}, $\\pi={p}$')
-        ax.set_xlabel('prior strength, $s$')
+        ax.set_xlabel('independence, $s$')
         ax.set_ylabel(ylabel)
         ax.set_xlim(-0.03, 1.03)
         if stat == 'gap':

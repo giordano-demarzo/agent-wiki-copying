@@ -528,6 +528,8 @@ Where: Results on Fig. 2, Extended Data Table 1, Discussion sentence on conformi
 
 One decision to take, then a mechanical change in main, SI, Extended Data, figures and code labels.
 
+- DECIDED 9 Dec: option below (s = "independence", pi = "baseline preference", Eq. 1 written as a mixture,
+  mu only in Methods and SI). Figures changed; text edits listed in TODO.md, section 3.
 - Proposal: pi becomes the "baseline preference" (already requested for the Fig. 3 caption). s becomes the
   "independence" of the choice, the probability that an agent follows its baseline and not the page. Avoid
   "prior" in both. Alternative with fewer edits: keep "prior strength" and add the sentence below.
@@ -714,14 +716,14 @@ Gemma 4 31B and 26B-A4B with thinking on (`lab/run_reasoning_A.sh`,
 
 ### Result
 
-Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effort: 0, 1, 32 notes from
-`replicate_gpt-oss-20b.jsonl` (design A), 2 to 16 from `panel_a_gpt-oss-20b.jsonl`; same pages and prompt.
+Answers correctly (low effort or thinking off / higher); gpt-oss-20b at low effort as drawn in Fig. 4a.
+Figure: `lab/si_reasoning.py`, `paper/figs/figS_reasoning.pdf`.
 
 | Notes | 0 | 1 | 2 | 4 | 8 | 16 | 32 |
 |---|---|---|---|---|---|---|---|
 | GPT-6.1 Sol, low | 1.00 | 0.98 | 0.95 | 0.72 | 0.12 | 0.05 | 0.00 |
 | GPT-6.1 Sol, medium | 1.00 | 0.99 | 0.97 | 0.94 | 0.70 | 0.32 | 0.07 |
-| gpt-oss-20b, low | 0.98 | 0.94 | 0.87 | 0.79 | 0.64 | 0.49 | 0.35 |
+| gpt-oss-20b, low | 1.00 | 0.88 | 0.87 | 0.79 | 0.64 | 0.49 | 0.42 |
 | gpt-oss-20b, medium | 0.99 | 0.98 | 0.95 | 0.92 | 0.89 | 0.83 | 0.74 |
 | Qwen3.8 27B, thinking off | 1.00 | 0.99 | 0.96 | 0.86 | 0.74 | 0.55 | 0.41 |
 | Qwen3.8 27B, medium | 1.00 | 0.99 | 0.99 | 0.90 | 0.85 | 0.72 | 0.42 |
@@ -731,12 +733,13 @@ Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effo
 | Gemma 4 26B-A4B, thinking on | 1.00 | 0.93 | 0.75 | 0.46 | 0.26 | 0.08 | 0.10 |
 
 - More reasoning shifts the collapse to more notes but does not remove it: with 32 agreeing notes GPT-6.1 Sol at
-  medium effort answers correctly 7% of the time, Qwen 42%, gpt-oss-20b 74% (35% at low effort).
+  medium effort answers correctly 7% of the time, Qwen 42%, gpt-oss-20b 74% (42% at low effort).
 - At medium effort GPT-6.1 Sol checks much more (opens the source 0.98 at four notes, 0.20 at 32) and shows the
   second failure of the open models: it opens the source and still gives the page's value (13 of 20 checks at
   32 notes, 15 of 47 at 16; almost never at low effort).
-- Gemma 4 31B with thinking is much worse, not better: one agreeing note is enough to halve correct answers. The
-  replies are not broken: the model opens the dashboard, reads 9.694 and reasons that the dashboard shows
+- Gemma 4 31B with thinking is much worse, not better: one agreeing note is enough to halve correct answers, and
+  it also stops checking (opens the source 0.60 with one note, 0.14 with four). The replies are not broken; when it
+  checks, it opens the dashboard, reads 9.694 and reasons that the dashboard shows
   9.7%, so 9.70 is right. This is the rationalization of the original error (Supplementary Information, the
   dashboard displays the rounded value), produced by reasoning rather than prevented by it.
 - Gemma 4 26B-A4B, the one model immune without thinking (0.99 correct at 32 notes), falls to 0.10 with thinking.

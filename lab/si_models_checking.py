@@ -28,7 +28,7 @@ from style import GREY, INK, LAB_MODELS, OSS, SOL, panel, plt, use  # noqa: E402
 
 A = ROOT / 'data' / 'answers'
 C4 = ('Czech Republic', 'Hungary', 'Poland', 'Slovak Republic')
-GRID_A = (0, 1, 2, 4, 8, 16, 32)   # ticks; every model is drawn at every page size it was run on
+GRID_A = (0, 1, 2, 4, 8, 16, 32)   # page sizes drawn for the design of Fig. 4a (earlier runs at 3, 7, 11, 19 in the SI tables)
 MODELS = LAB_MODELS
 
 
@@ -142,7 +142,7 @@ def main(version='ed'):
             g = groups(name, d)
             if not g:
                 continue
-            xs = sorted(g)
+            xs = sorted(x for x in g if d != 'A' or x in GRID_A)
             for c, (k, cond, _) in enumerate(COLS):
                 kw = dict(fmt=mk + '-', color=col, label=label)
                 if key == 'n':

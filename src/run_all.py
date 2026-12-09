@@ -63,6 +63,7 @@ LAB_FIGURES = [
     ('si_models_checking.py', 'Extended Data and SI: checking in six models, with the notes of the record and synthetic notes'),
     ('si_oss_controls.py', 'SI: what drives checking in gpt-oss-20b'),
     ('si_chains.py', 'SI: the chains of Fig. 4c, chain by chain'),
+    ('si_reasoning.py', 'SI: checking and correct answers with more reasoning'),
 ]
 # model_beta.py and ed_model_beta.py (S-shaped copying) are kept in lab/ but no longer enter the paper
 

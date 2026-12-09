@@ -187,6 +187,28 @@ Assessments are first reactions, to be discussed.
 - Existing evidence to check: the SI already has synthetic template notes against notes of the data for the
   answers (only gpt-oss-20b is misled by the synthetic ones). That is a related contrast, not this control.
 
+### First test: scrambled words (control D, GPT-6.1 Sol, 9 Dec 2026)
+
+`lab/stimuli_scrambled.py` takes 197 W pages (seed 7) and puts the words of each note in random order, keeping
+the signature at its end, every convention instance as one unit, and the counts of every convention identical
+(checked; the order is drawn again until they are). Same feed and prompt; Sol at low effort, $1.78
+(`lab/data/replies_gpt-6.1-sol_scrambled.jsonl`). Compared with Sol's existing replies on the same 197 pages.
+
+| Page | uses | pages | slope (95% bootstrap over pages) | with convention intercepts |
+|---|---|---|---|---|
+| original | 232 | 159 | 0.51 [0.37, 0.66] | 0.47 [0.34, 0.61] |
+| words scrambled | 170 | 126 | 0.22 [0.03, 0.42] | 0.18 [0.00, 0.34] |
+
+Difference 0.29 [0.16, 0.43] (paired bootstrap over pages). Sol calls the page garbled or corrupted in 16 of 197
+replies (0 on the originals); without them the slope is 0.23 [0.04, 0.42]. Replies are as long (415 against 396
+characters).
+
+Reading: scrambling removes more than half of the copying. Surface frequency of the forms alone accounts for a
+small part (slope about 0.2, at the edge of zero); most of the effect needs a page that reads as notes. This is
+evidence against pure lexical priming, not yet evidence that the influence is social (control B, the agent's own
+notes, would test that). Caveat: a scrambled page also makes its forms less salient as a style to follow.
+
+
 ## R5. Proportional against conformist copying, tested in the standard way
 
 **Status:** ANALYSED (9 Dec 2026), text not changed. **Assessment:** accept; the result mostly supports the paper, with one caveat.
@@ -679,7 +701,7 @@ show drift, but it does not rule it out either.
 
 ## R12. More reasoning: does the collapse of checking survive? (Fig. 4a)
 
-**Status:** ANALYSED in part (9 Dec 2026; Gemma 4 26B-A4B with thinking still running). Text not changed.
+**Status:** ANALYSED (9 Dec 2026). Text not changed.
 **Assessment:** a referee will ask; the answer supports the paper with one new observation.
 
 ### What we did
@@ -704,7 +726,9 @@ Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effo
 | Qwen3.8 27B, thinking off | 1.00 | 0.99 | 0.96 | 0.86 | 0.74 | 0.55 | 0.41 |
 | Qwen3.8 27B, medium | 1.00 | 0.99 | 0.99 | 0.90 | 0.85 | 0.72 | 0.42 |
 | Gemma 4 31B, thinking off | 1.00 | 1.00 | 1.00 | 0.89 | 0.78 | 0.47 | 0.24 |
-| Gemma 4 31B, thinking on (partial) | 1.00 | 0.42 | 0.08 | 0.03 | 0.00 | (run) | (run) |
+| Gemma 4 31B, thinking on | 1.00 | 0.42 | 0.08 | 0.03 | 0.00 | 0.00 | 0.00 |
+| Gemma 4 26B-A4B, thinking off | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 |
+| Gemma 4 26B-A4B, thinking on | 1.00 | 0.93 | 0.75 | 0.46 | 0.26 | 0.08 | 0.10 |
 
 - More reasoning shifts the collapse to more notes but does not remove it: with 32 agreeing notes GPT-6.1 Sol at
   medium effort answers correctly 7% of the time, Qwen 42%, gpt-oss-20b 74% (35% at low effort).
@@ -715,10 +739,17 @@ Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effo
   replies are not broken: the model opens the dashboard, reads 9.694 and reasons that the dashboard shows
   9.7%, so 9.70 is right. This is the rationalization of the original error (Supplementary Information, the
   dashboard displays the rounded value), produced by reasoning rather than prevented by it.
+- Gemma 4 26B-A4B, the one model immune without thinking (0.99 correct at 32 notes), falls to 0.10 with thinking.
+  It opens the source in 59-100% of trials; of its 397 wrong answers after checking, 354 notes invoke the
+  rounding of the dashboard, often inferred from the notes themselves ("Dashboard rounding (to 1 decimal place)
+  confirmed by R1/R2/R3 patterns (e.g., Czech 9.70, Hungary 9.90)"). Gemma 4 31B: 92 of 123.
+- So reasoning does not protect in general: in GPT-6.1 Sol it delays the collapse, in both Gemma models it lets
+  the agent derive a rule from the wrong notes that explains away the correct source. This is the mechanism the
+  SI describes for the original error.
 
 ### Still to do
 
-- [ ] Finish Gemma 4 26B-A4B with thinking; figure with low and high reasoning per model (SI S7).
+- [ ] Figure with low and high reasoning per model (SI S7).
 - [ ] Text (see T10).
 
 ## Text plan for R11 and R12
@@ -739,7 +770,9 @@ Answers correctly (low effort or thinking off / higher). gpt-oss-20b at low effo
 
 - Results, collective failure, one sentence. Proposed: "More reasoning moves the collapse to longer runs of
   agreeing notes but does not prevent it: at medium effort GPT-6.1 Sol still answered correctly in 7\% of trials
-  with 32 notes, and Gemma 4 31B with its reasoning on was misled by a single note (Supplementary Information S7)."
+  with 32 notes. In the two Gemma models reasoning made things worse: the agents inferred from the wrong notes a
+  rounding rule that explained away the correct value in the source, the same reasoning that accompanied the
+  original error (Supplementary Information S7)."
 - Methods (laboratory): low effort is the main setting, medium effort and thinking as robustness.
 - SI S7: the table above and the figure.
 
